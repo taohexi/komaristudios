@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komari Studios — Mindful art, design &amp; storytelling</title>
-<meta name="description" content="Komari Studios is an independent art and design studio making prints, commissions, and visual stories with care. Based in the California, working everywhere.">
+<meta name="description" content="Komari Studios is an independent art and design studio making prints, commissions, and visual stories with care. Based in California, working everywhere.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23B65C3E'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%237F8B6F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23C9A35C'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23C27A62'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -402,11 +402,6 @@
   }
 
   /* ---------- Contact ---------- */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--s5);
-  }
   .contact-list { list-style: none; padding: 0; margin: 0; }
   .contact-list li { margin: 0 0 12px; }
   .contact-list a {
@@ -421,38 +416,7 @@
     margin: var(--s3) 0 0;
     font-size: 14px;
     color: var(--ink-soft);
-    max-width: 40ch;
-  }
-
-  .contact-form { margin: 0; }
-  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--s2); }
-  .field label {
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .field input,
-  .field select,
-  .field textarea {
-    font: inherit;
-    font-size: 16px;      /* 16px avoids iOS zoom-on-focus */
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background: var(--paper);
-    color: var(--ink);
-    width: 100%;
-  }
-  .field textarea { resize: vertical; min-height: 120px; }
-  .field input:focus,
-  .field select:focus,
-  .field textarea:focus { border-color: var(--ink); }
-  .honeypot {
-    position: absolute !important;
-    left: -9999px !important;
-    width: 1px; height: 1px;
-    overflow: hidden;
+    max-width: 44ch;
   }
 
   footer {
@@ -461,11 +425,6 @@
     font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
-  }
-
-  /* ---------- Larger screens ---------- */
-  @media (min-width: 760px) {
-    .contact-grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--s6); }
   }
 
   /* ---------- Small screens ---------- */
@@ -662,59 +621,12 @@
     <p class="eyebrow">Say hello</p>
     <h2>Commissions, collaborations, or just a conversation.</h2>
 
-    <div class="contact-grid">
-      <div>
-        <!--
-          This form posts to FormSubmit, which relays to the address below without a backend.
-          To use your own endpoint, change the action to your form service or server route.
-        -->
-        <form class="contact-form" action="https://formsubmit.co/holakomaristudios@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New inquiry from komaristudios.com">
-          <input type="hidden" name="_next" value="https://komaristudios.com/#contacto">
-          <input type="hidden" name="_captcha" value="false">
-          <div class="honeypot" aria-hidden="true">
-            <label for="company">Company</label>
-            <input id="company" type="text" name="_honey" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="topic">What is this about?</label>
-            <select id="topic" name="topic">
-              <option>Commission</option>
-              <option>Collaboration</option>
-              <option>Exhibition or gallery</option>
-              <option>Wholesale or stockist</option>
-              <option>Press or interview</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required
-                      placeholder="A little about the project, timeline, and budget if you have one."></textarea>
-          </div>
-          <button class="btn" type="submit">Send message</button>
-        </form>
-      </div>
-
-      <div>
-        <p class="eyebrow" style="margin-bottom: var(--s2);">Or reach us directly</p>
-        <ul class="contact-list">
-          <!-- REPLACE with the studio email address -->
-          <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
-          <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
-        </ul>
-        <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and wholesale inquiries are all welcome.</p>
-      </div>
-    </div>
+    <ul class="contact-list">
+      <!-- REPLACE with the studio email address -->
+      <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
+    </ul>
+    <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and wholesale inquiries are all welcome.</p>
   </section>
 </main>
 
