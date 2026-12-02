@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Komari Studios</title>
-<meta name="description" content="Komari Studios is an independent creative studio focused on mindful art, design, and storytelling.">
+<title>Komari Studios — Mindful art, design &amp; storytelling</title>
+<meta name="description" content="Komari Studios is an independent art and design studio making prints, commissions, and visual stories with care. Based in the California, working everywhere.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23B65C3E'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%237F8B6F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23C9A35C'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23C27A62'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,12 @@
     --paper: #FFFFFF;
     --paper-deep: #F6F4F8;
     --ink: #2B1A3D;
-    --ink-soft: #6E5F80;
+    --ink-soft: #5E5070;          /* darkened from #6E5F80 for stronger contrast */
     --line: #ECE8F1;
+    --focus: #8F3218;             /* high-contrast focus ring */
 
     /* ring palette, taken from the opening page template */
-        --ring-clay: #D9532F;
+    --ring-clay: #D9532F;
     --ring-sage: #5FAF4A;
     --ring-ochre: #EBAE22;
     --ring-terracotta: #EE7E4E;
@@ -27,6 +28,15 @@
 
     --serif: "Noto Serif", Georgia, "Times New Roman", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* 8px spacing scale */
+    --s1: 8px;
+    --s2: 16px;
+    --s3: 24px;
+    --s4: 32px;
+    --s5: 48px;
+    --s6: 64px;
+    --s7: 96px;
   }
 
   * { box-sizing: border-box; }
@@ -43,6 +53,49 @@
   a { color: inherit; }
   img { max-width: 100%; display: block; }
 
+  /* ---------- Accessibility helpers ---------- */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 20px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: var(--s2);
+    top: var(--s2);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 13px 26px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-ghost { border-color: var(--line); color: var(--ink-soft); }
+  .btn-ghost:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+
   /* ---------- Opening page ---------- */
   .hero {
     min-height: 100vh;
@@ -52,7 +105,7 @@
     justify-content: center;
     align-items: center;
     column-gap: clamp(64px, 12vw, 150px);
-    padding: 48px 24px;
+    padding: var(--s5) var(--s3);
     position: relative;
   }
   .mark { width: clamp(220px, 24vw, 290px); height: auto; overflow: visible; }
@@ -66,18 +119,33 @@
     line-height: 1.32;
     margin: 0;
     text-transform: uppercase;
+    text-wrap: balance;
   }
   .wordmark span { display: block; }
   .tagline {
-    margin: 26px 0 0;
+    margin: var(--s3) 0 0;
     font-size: 13px;
     letter-spacing: 0.12em;
     color: var(--ink-soft);
   }
+  .hero-lede {
+    margin: var(--s2) 0 0;
+    max-width: 34ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: var(--s4);
+  }
 
   .scroll-cue {
     position: absolute;
-    bottom: 32px;
+    bottom: var(--s4);
     left: 50%;
     transform: translateX(-50%);
     font-size: 11px;
@@ -101,11 +169,6 @@
   .hero-text { opacity: 0; animation: fade 1.4s ease .9s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fade { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    .mark .r { animation: none; stroke-dashoffset: 0; }
-    .hero-text { animation: none; opacity: 1; }
-    html { scroll-behavior: auto; }
-  }
 
   /* ---------- Quiet nav (appears after the opening page) ---------- */
   .nav {
@@ -114,6 +177,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--s2);
     padding: 16px clamp(16px, 4vw, 48px);
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(6px);
@@ -129,6 +193,7 @@
     letter-spacing: 0.28em;
     text-decoration: none;
     text-transform: uppercase;
+    white-space: nowrap;
   }
   .nav-links { display: flex; gap: clamp(16px, 3vw, 36px); }
   .nav-links a {
@@ -137,22 +202,30 @@
     text-transform: uppercase;
     text-decoration: none;
     color: var(--ink-soft);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease;
   }
   .nav-links a:hover { color: var(--ink); }
+  .nav-links a.active {
+    color: var(--ink);
+    border-bottom-color: var(--ring-clay);
+  }
 
   /* ---------- Sections ---------- */
   section.block {
     max-width: 960px;
     margin: 0 auto;
-    padding: clamp(80px, 12vw, 140px) 24px;
+    padding: clamp(80px, 12vw, 140px) var(--s3);
     border-top: 1px solid var(--line);
+    scroll-margin-top: 84px;    /* keeps anchored sections clear of the fixed nav */
   }
   .eyebrow {
     font-size: 12px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    margin: 0 0 20px;
+    margin: 0 0 var(--s3);
   }
   h2 {
     font-family: var(--serif);
@@ -160,10 +233,12 @@
     font-size: clamp(26px, 3vw, 34px);
     letter-spacing: 0.04em;
     line-height: 1.3;
-    margin: 0 0 28px;
+    margin: 0 0 var(--s4);
+    text-wrap: balance;
   }
   .prose { max-width: 620px; }
-  .prose p { margin: 0 0 1.2em; }
+  .prose p { margin: 0 0 1.2em; text-wrap: pretty; }
+  .prose p:last-child { margin-bottom: 0; }
   .kanji {
     font-family: var(--serif);
     font-size: 15px;
@@ -188,32 +263,115 @@
     color: var(--ink-soft);
   }
 
+  /* ---------- Gallery ---------- */
   .gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: clamp(12px, 2vw, 24px);
-    margin-top: 40px;
+    margin-top: var(--s5);
   }
-  .gallery figure { margin: 0; }
+  .gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: zoom-in;
+  }
   .gallery .frame {
+    position: relative;
+    display: block;
     aspect-ratio: 4 / 5;
     background: var(--paper-deep);
     overflow: hidden;
   }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-  .gallery figure:hover img { transform: scale(1.02); }
-  .gallery figcaption {
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-    margin-top: 10px;
-    font-style: italic;
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.02); }
+  .gallery-caption {
+    display: block;
+    margin-top: 12px;
+  }
+  .gallery-title {
+    display: block;
     font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .gallery-meta {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  /* graceful fallback when an image cannot load */
+  .frame.missing img { display: none; }
+  .frame.missing::after {
+    content: "Image unavailable";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    border: 0;
+    padding: 0;
+    width: min(92vw, 760px);
+    max-height: 88vh;
+    overflow: auto;
+    background: var(--paper);
+    color: var(--ink);
+    margin: auto;
+  }
+  .lightbox::backdrop {
+    background: rgba(43, 26, 61, 0.55);
+    backdrop-filter: blur(3px);
+  }
+  .lightbox-inner { padding: var(--s3) var(--s3) var(--s4); }
+  .lightbox-close {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: 0;
+    padding: 6px 2px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .lightbox-close:hover { color: var(--ink); }
+  .lightbox img { width: 100%; height: auto; margin: var(--s2) 0 var(--s3); }
+  .lightbox h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    margin: 0 0 var(--s1);
+  }
+  .lightbox p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  /* ---------- Tiendita ---------- */
   .soon {
     display: inline-block;
-    margin-top: 8px;
+    margin: var(--s2) 0 var(--s3);
     padding: 10px 22px;
     border: 1px solid var(--ring-clay);
     color: var(--ring-clay);
@@ -221,24 +379,93 @@
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
+  .shop-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--s3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+  .shop-list li::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--ring-sage);
+    vertical-align: 2px;
+  }
 
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
   .contact-list { list-style: none; padding: 0; margin: 0; }
-  .contact-list li { margin: 0 0 10px; }
+  .contact-list li { margin: 0 0 12px; }
   .contact-list a {
     font-family: var(--serif);
-    font-size: 20px;
+    font-size: 19px;
     text-decoration: none;
     border-bottom: 1px solid var(--line);
     transition: border-color .3s;
   }
   .contact-list a:hover { border-color: var(--ink); }
+  .contact-note {
+    margin: var(--s3) 0 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 40ch;
+  }
+
+  .contact-form { margin: 0; }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--s2); }
+  .field label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    font-size: 16px;      /* 16px avoids iOS zoom-on-focus */
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
+    width: 100%;
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus { border-color: var(--ink); }
+  .honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+  }
 
   footer {
     text-align: center;
-    padding: 48px 24px 56px;
+    padding: var(--s5) var(--s3) 56px;
     font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
+  }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 760px) {
+    .contact-grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--s6); }
   }
 
   /* ---------- Small screens ---------- */
@@ -252,15 +479,34 @@
     }
     .mark { width: min(64vw, 240px); }
     .wordmark { font-size: 28px; letter-spacing: 0.28em; margin-right: -0.28em; }
-    .nav-links { gap: 14px; }
-    .nav-links a { font-size: 11px; letter-spacing: 0.1em; }
+    .hero-lede { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .nav { justify-content: space-between; }
+    .nav-brand { display: block; font-size: 11px; letter-spacing: 0.18em; }
+    .nav-links { gap: 12px; }
+    .nav-links a { font-size: 10px; letter-spacing: 0.07em; }
+    .gallery { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 420px) {
     .nav-brand { display: none; }
     .nav { justify-content: center; }
-    .gallery { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .mark .r { animation: none; stroke-dashoffset: 0; }
+    .hero-text { animation: none; opacity: 1; }
+    .gallery img,
+    .gallery-item:hover img { transition: none; transform: none; }
+    .nav { transition: none; }
   }
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="nav" id="nav" aria-label="Main">
   <a class="nav-brand" href="#top">Komari Studios</a>
@@ -275,7 +521,7 @@
 <!-- ===== Opening page ===== -->
 <header class="hero" id="top">
   <svg class="mark" viewBox="0 0 300 300" role="img" aria-label="Komari Studios temari mark">
-      <g stroke-width="2.2">
+    <g stroke-width="2.2">
       <ellipse class="r" cx="150" cy="150" rx="135" ry="44" transform="rotate(-28 150 150)" stroke="var(--ring-stone)" stroke-opacity="0.55"/>
       <ellipse class="r" cx="150" cy="150" rx="135" ry="44" transform="rotate(28 150 150)" stroke="var(--ring-stone)"/>
       <ellipse class="r" cx="150" cy="150" rx="45" ry="135" stroke="var(--ring-flax)"/>
@@ -289,27 +535,32 @@
   <div class="hero-text">
     <h1 class="wordmark"><span>Komari</span><span>Studios</span></h1>
     <p class="tagline">Mindful art, design &amp; storytelling</p>
+    <p class="hero-lede">An independent art and design studio making prints, commissions, and visual stories — with patience and intention.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#galeria">View selected work</a>
+      <a class="btn btn-ghost" href="#contacto">Start a project</a>
+    </div>
   </div>
 
   <a class="scroll-cue" href="#studio">Enter</a>
 </header>
 
-<main>
+<main id="main">
   <!-- ===== Studio ===== -->
   <section class="block" id="studio">
     <p class="eyebrow">The Studio</p>
     <h2>Meaningful impact, lovingly crafted.</h2>
     <div class="prose">
-      <p>Komari Studios is an independent creative studio focused on mindful art, design, and storytelling. </p>
+      <p>Komari Studios is an independent creative studio focused on mindful art, design, and storytelling.</p>
     </div>
 
     <figure class="name-mark">
       <img src="komari_kanji.png" width="434" height="148" alt="小鞠, the kanji for komari, painted in brush script">
-      <figcaption><span lang="ja">小</span> ko - small, <span lang="ja">鞠</span> mari - ball</figcaption>
+      <figcaption><span lang="ja">小</span> ko – small, <span lang="ja">鞠</span> mari – ball</figcaption>
     </figure>
 
     <div class="prose">
-      <p>Our name <span class="kanji">小鞠</span>, komari 'a small ball', is inspired by the Japanese temari tradition, of using thread wound around a simple core, layer by layer, until something humble becomes something treasured. 
+      <p>Our name <span class="kanji">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
       <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
     </div>
   </section>
@@ -318,23 +569,71 @@
   <section class="block" id="galeria">
     <p class="eyebrow">Galería</p>
     <h2>Selected work</h2>
+    <div class="prose">
+      <p>A small selection of recent commissions and personal work. Select a piece to see it larger.</p>
+    </div>
+
     <div class="gallery">
-      <figure>
-        <div class="frame"><img src="cielo%20y%20flor.jpeg" alt="Cielo y flor" loading="lazy" onerror="this.style.visibility='hidden'"></div>
-        <figcaption>Cielo y flor</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="flor%20naranja.jpeg" alt="Flor naranja" loading="lazy" onerror="this.style.visibility='hidden'"></div>
-        <figcaption>Flor naranja</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="salio%20el%20sol.jpeg" alt="Salió el sol" loading="lazy" onerror="this.style.visibility='hidden'"></div>
-        <figcaption>Salió el sol</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="arts.jpg" alt="Jose Torres in the studio, Los Angeles, 2016" loading="lazy" onerror="this.style.visibility='hidden'"></div>
-        <figcaption>Jose Torres, Los Angeles, 2016</figcaption>
-      </figure>
+      <!-- TODO: replace alt text and descriptions with accurate medium, dimensions, and context -->
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="cielo%20y%20flor.jpeg"
+              data-title="Cielo y flor"
+              data-desc="Digital art. Part of an ongoing series exploring color, and the quiet geometry of pixels.">
+        <span class="frame">
+          <img src="cielo%20y%20flor.jpeg" alt="Cielo y flor — digital-media artwork by Komari Studios"
+               width="800" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Cielo y flor</span>
+          <span class="gallery-meta">Mixed media · 2025</span>
+        </span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="flor%20naranja.jpeg"
+              data-title="Flor naranja"
+              data-desc="Digital art, exploring warm color and repeating floral forms using pixels.">
+        <span class="frame">
+          <img src="flor%20naranja.jpeg" alt="Flor naranja — warm-toned floral artwork by Komari Studios"
+               width="800" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Flor naranja</span>
+          <span class="gallery-meta">Ink &amp; gouache · 2025</span>
+        </span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="salio%20el%20sol.jpeg"
+              data-title="Salió el sol"
+              data-desc="Digital art. A study in light, warmth, and the feeling of a new morning using pixels">
+        <span class="frame">
+          <img src="salio%20el%20sol.jpeg" alt="Salió el sol — digital-media artwork by Komari Studios"
+               width="800" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Salió el sol</span>
+          <span class="gallery-meta">Mixed media · 2024</span>
+        </span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="arts.jpg"
+              data-title="Jose Torres, Los Angeles, 2016"
+              data-desc="Studio portrait from a 2016 visit to Los Angeles — part of the studio's ongoing storytelling archive.">
+        <span class="frame">
+          <img src="arts.jpg" alt="Jose Torres in the studio, Los Angeles, 2016 — documentary photograph"
+               width="800" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Jose Torres, Los Angeles</span>
+          <span class="gallery-meta">Photograph · 2016</span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -344,7 +643,17 @@
     <h2>A small shop for prints, objects, and the work of artists we admire.</h2>
     <div class="prose">
       <p>We are preparing a curated tiendita of original prints and handmade pieces, alongside a gallery space featuring other artists.</p>
+      <ul class="shop-list">
+        <li>Original prints</li>
+        <li>Handmade objects</li>
+        <li>Guest artists</li>
+      </ul>
       <span class="soon">Opening soon</span>
+      <p>Want to know when the doors open? Send us a note and we’ll add you to the list.</p>
+      <p>
+        <a class="btn" href="mailto:holakomaristudios@gmail.com?subject=Notify%20me%20when%20the%20tiendita%20opens&amp;body=Hi%20Komari%20Studios%2C%0A%0AI%27d%20love%20to%20be%20notified%20when%20the%20tiendita%20opens.%0A%0AThank%20you!">Notify me</a>
+      </p>
+      <!-- When a form backend is available, swap the mailto above for a real email capture form. -->
     </div>
   </section>
 
@@ -352,23 +661,86 @@
   <section class="block" id="contacto">
     <p class="eyebrow">Say hello</p>
     <h2>Commissions, collaborations, or just a conversation.</h2>
-    <ul class="contact-list">
-      <!-- REPLACE with the studio email address -->
-      <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
-    </ul>
+
+    <div class="contact-grid">
+      <div>
+        <!--
+          This form posts to FormSubmit, which relays to the address below without a backend.
+          To use your own endpoint, change the action to your form service or server route.
+        -->
+        <form class="contact-form" action="https://formsubmit.co/holakomaristudios@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry from komaristudios.com">
+          <input type="hidden" name="_next" value="https://komaristudios.com/#contacto">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="honeypot" aria-hidden="true">
+            <label for="company">Company</label>
+            <input id="company" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="topic">What is this about?</label>
+            <select id="topic" name="topic">
+              <option>Commission</option>
+              <option>Collaboration</option>
+              <option>Exhibition or gallery</option>
+              <option>Wholesale or stockist</option>
+              <option>Press or interview</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required
+                      placeholder="A little about the project, timeline, and budget if you have one."></textarea>
+          </div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+
+      <div>
+        <p class="eyebrow" style="margin-bottom: var(--s2);">Or reach us directly</p>
+        <ul class="contact-list">
+          <!-- REPLACE with the studio email address -->
+          <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
+        </ul>
+        <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and wholesale inquiries are all welcome.</p>
+      </div>
+    </div>
   </section>
 </main>
+
+<!-- ===== Lightbox ===== -->
+<dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+  <div class="lightbox-inner">
+    <form method="dialog">
+      <button class="lightbox-close" aria-label="Close image detail">Close</button>
+    </form>
+    <img id="lb-img" alt="">
+    <h3 id="lb-title"></h3>
+    <p id="lb-desc"></p>
+  </div>
+</dialog>
 
 <footer>
   &copy; <span id="yr">2026</span> Komari Studios, LLC
 </footer>
 
 <script>
-  // Show the quiet nav once the opening page scrolls away
   (function () {
     var nav = document.getElementById('nav');
     var hero = document.getElementById('top');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+
+    /* --- Reveal the quiet nav once the opening page scrolls away --- */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         nav.classList.toggle('show', !entries[0].isIntersecting);
@@ -376,6 +748,69 @@
     } else {
       nav.classList.add('show');
     }
+
+    /* --- Highlight the nav item for the section in view --- */
+    var sections = links
+      .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = '#' + entry.target.id;
+          links.forEach(function (link) {
+            var on = link.getAttribute('href') === id;
+            link.classList.toggle('active', on);
+            if (on) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      sections.forEach(function (section) { spy.observe(section); });
+    }
+
+    /* --- Gallery lightbox --- */
+    var lightbox = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lb-img');
+    var lbTitle = document.getElementById('lb-title');
+    var lbDesc = document.getElementById('lb-desc');
+
+    if (lightbox && typeof lightbox.showModal === 'function') {
+      Array.prototype.forEach.call(document.querySelectorAll('.gallery-item'), function (item) {
+        item.addEventListener('click', function () {
+          var thumb = item.querySelector('img');
+          lbImg.src = item.dataset.full;
+          lbImg.alt = thumb ? thumb.alt : '';
+          lbTitle.textContent = item.dataset.title || '';
+          lbDesc.textContent = item.dataset.desc || '';
+          lightbox.showModal();
+        });
+      });
+
+      /* Click outside the panel closes it */
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) lightbox.close();
+      });
+
+      /* Clear the image when closed so nothing lingers in memory */
+      lightbox.addEventListener('close', function () {
+        lbImg.removeAttribute('src');
+        lbTitle.textContent = '';
+        lbDesc.textContent = '';
+      });
+    } else {
+      /* Fallback: open the full image directly if <dialog> is unsupported */
+      Array.prototype.forEach.call(document.querySelectorAll('.gallery-item'), function (item) {
+        item.addEventListener('click', function () {
+          window.open(item.dataset.full, '_blank', 'noopener');
+        });
+      });
+    }
+
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
