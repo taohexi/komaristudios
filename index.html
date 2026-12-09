@@ -1,10 +1,10 @@
-<!doctype html>
+ <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komari Studios — Mindful art, design &amp; storytelling</title>
-<meta name="description" content="Komari Studios is an independent art and design studio crafting objects and stories - patiently, and with intention. Based in California, working everywhere.">
+<meta name="description" content="Komari Studios is an independent art and design studio making prints, commissions, and visual stories with care. Based in California, working everywhere.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23B65C3E'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%237F8B6F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23C9A35C'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23C27A62'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +25,7 @@
     --ring-terracotta: #EE7E4E;
     --ring-stone: #7F8FE0;
     --ring-flax: #F2A47A;
+    --clay-ink: #A9441F;          /* darkened clay for small text on white (~5.9:1) */
 
     --serif: "Noto Serif", Georgia, "Times New Roman", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -93,22 +94,25 @@
     transition: background .3s ease, color .3s ease, border-color .3s ease;
   }
   .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .btn-primary:hover { background: transparent; color: var(--ink); }
   .btn-ghost { border-color: var(--line); color: var(--ink-soft); }
   .btn-ghost:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
 
-  /* ---------- Opening page ---------- */
+  /* ---------- Opening ---------- */
   .hero {
-    min-height: 100vh;
-    min-height: 100svh;
     display: grid;
     grid-template-columns: auto auto;
     justify-content: center;
     align-items: center;
-    column-gap: clamp(64px, 12vw, 150px);
-    padding: var(--s5) var(--s3);
-    position: relative;
+    column-gap: clamp(48px, 9vw, 120px);
+    padding: clamp(56px, 9vw, 104px) var(--s3) clamp(56px, 9vw, 112px);
   }
-  .mark { width: clamp(220px, 24vw, 290px); height: auto; overflow: visible; }
+  .mark { width: clamp(180px, 20vw, 240px); height: auto; overflow: visible; }
   .mark ellipse, .mark circle { fill: none; vector-effect: non-scaling-stroke; }
 
   .wordmark {
@@ -143,22 +147,7 @@
     margin-top: var(--s4);
   }
 
-  .scroll-cue {
-    position: absolute;
-    bottom: var(--s4);
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink-soft);
-    opacity: 0.7;
-    transition: opacity .3s;
-  }
-  .scroll-cue:hover { opacity: 1; }
-
-  /* gentle draw in on load */
+  /* gentle draw in on load — text shows immediately */
   .mark .r { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.4s ease forwards; }
   .mark .r:nth-child(2) { animation-delay: .15s; }
   .mark .r:nth-child(3) { animation-delay: .3s; }
@@ -166,11 +155,9 @@
   .mark .r:nth-child(5) { animation-delay: .6s; }
   .mark .r:nth-child(6) { animation-delay: .75s; }
   .mark .r:nth-child(7) { animation-delay: .9s; }
-  .hero-text { opacity: 0; animation: fade 1.4s ease .9s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes fade { to { opacity: 1; } }
 
-  /* ---------- Quiet nav (appears after the opening page) ---------- */
+  /* ---------- Quiet nav (appears after the opening) ---------- */
   .nav {
     position: fixed;
     inset: 0 0 auto 0;
@@ -183,10 +170,15 @@
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     transform: translateY(-100%);
-    transition: transform .4s ease;
+    visibility: hidden;          /* not focusable while offscreen */
+    transition: transform .4s ease, visibility 0s linear .4s;
     z-index: 10;
   }
-  .nav.show { transform: none; }
+  .nav.show {
+    transform: none;
+    visibility: visible;
+    transition: transform .4s ease, visibility 0s;
+  }
   .nav-brand {
     font-family: var(--serif);
     font-size: 14px;
@@ -216,7 +208,7 @@
   section.block {
     max-width: 960px;
     margin: 0 auto;
-    padding: clamp(80px, 12vw, 140px) var(--s3);
+    padding: clamp(72px, 10vw, 120px) var(--s3);
     border-top: 1px solid var(--line);
     scroll-margin-top: 84px;    /* keeps anchored sections clear of the fixed nav */
   }
@@ -243,7 +235,7 @@
     font-family: var(--serif);
     font-size: 15px;
     letter-spacing: 0.2em;
-    color: var(--ring-clay);
+    color: var(--clay-ink);
   }
 
   .name-mark {
@@ -264,12 +256,16 @@
   }
 
   /* ---------- Gallery ---------- */
-  .gallery {
+  .gallery-featured { margin-top: var(--s5); }
+  .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    align-items: start;
     gap: clamp(12px, 2vw, 24px);
-    margin-top: var(--s5);
+    margin-top: clamp(12px, 2vw, 24px);
   }
+  .gallery-item--wide { grid-column: 1 / -1; }
+
   .gallery-item {
     display: block;
     width: 100%;
@@ -281,17 +277,18 @@
     text-align: left;
     cursor: zoom-in;
   }
-  .gallery .frame {
+  .gallery-item .frame {
     position: relative;
     display: block;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: var(--ar, 4 / 5);   /* each piece sets its own crop */
     background: var(--paper-deep);
     overflow: hidden;
   }
-  .gallery img {
+  .gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--pos, 50% 50%);  /* and its own focal point */
     transition: transform .8s ease;
   }
   .gallery-item:hover img { transform: scale(1.02); }
@@ -313,6 +310,14 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-soft);
+  }
+  .gallery-note {
+    display: block;
+    margin-top: var(--s1);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 46ch;
   }
   /* graceful fallback when an image cannot load */
   .frame.missing img { display: none; }
@@ -367,14 +372,18 @@
     margin: 0 0 var(--s1);
   }
   .lightbox p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .lightbox-note {
+    margin-top: var(--s1) !important;
+    font-style: italic;
+  }
 
   /* ---------- Tiendita ---------- */
   .soon {
     display: inline-block;
     margin: var(--s2) 0 var(--s3);
     padding: 10px 22px;
-    border: 1px solid var(--ring-clay);
-    color: var(--ring-clay);
+    border: 1px solid var(--clay-ink);
+    color: var(--clay-ink);
     font-size: 12px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
@@ -432,11 +441,10 @@
     .hero {
       grid-template-columns: 1fr;
       justify-items: center;
-      align-content: center;
-      row-gap: 44px;
+      row-gap: 36px;
       text-align: center;
     }
-    .mark { width: min(64vw, 240px); }
+    .mark { width: min(56vw, 200px); }
     .wordmark { font-size: 28px; letter-spacing: 0.28em; margin-right: -0.28em; }
     .hero-lede { margin-left: auto; margin-right: auto; }
     .hero-actions { justify-content: center; }
@@ -444,7 +452,8 @@
     .nav-brand { display: block; font-size: 11px; letter-spacing: 0.18em; }
     .nav-links { gap: 12px; }
     .nav-links a { font-size: 10px; letter-spacing: 0.07em; }
-    .gallery { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item--wide { grid-column: auto; }
   }
 
   @media (max-width: 420px) {
@@ -456,8 +465,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .mark .r { animation: none; stroke-dashoffset: 0; }
-    .hero-text { animation: none; opacity: 1; }
-    .gallery img,
+    .gallery-item img,
     .gallery-item:hover img { transition: none; transform: none; }
     .nav { transition: none; }
   }
@@ -470,14 +478,14 @@
 <nav class="nav" id="nav" aria-label="Main">
   <a class="nav-brand" href="#top">Komari Studios</a>
   <div class="nav-links">
-    <a href="#studio">Studio</a>
     <a href="#galeria">Galería</a>
+    <a href="#studio">Studio</a>
     <a href="#tiendita">Tiendita</a>
     <a href="#contacto">Contact</a>
   </div>
 </nav>
 
-<!-- ===== Opening page ===== -->
+<!-- ===== Opening ===== -->
 <header class="hero" id="top">
   <svg class="mark" viewBox="0 0 300 300" role="img" aria-label="Komari Studios temari mark">
     <g stroke-width="2.2">
@@ -494,18 +502,100 @@
   <div class="hero-text">
     <h1 class="wordmark"><span>Komari</span><span>Studios</span></h1>
     <p class="tagline">Mindful art, design &amp; storytelling</p>
-    <p class="hero-lede"> Komari Studios is an independent art and design studio crafting objects and stories - patiently, and with intention. </p>
+    <p class="hero-lede">An independent art and design studio making prints, commissions, and visual stories — with patience and intention.</p>
     <div class="hero-actions">
-      <a class="btn" href="#galeria">View selected work</a>
+      <a class="btn btn-primary" href="#galeria">View selected work</a>
       <a class="btn btn-ghost" href="#contacto">Start a project</a>
     </div>
   </div>
-
-  <a class="scroll-cue" href="#studio">Enter</a>
 </header>
 
 <main id="main">
-  <!-- ===== Studio ===== -->
+  <!-- ===== Galería (moved ahead of the full studio story) ===== -->
+  <section class="block" id="galeria">
+    <p class="eyebrow">Galería</p>
+    <h2>Selected work</h2>
+    <div class="prose">
+      <p>Each piece begins with a simple shape and returns to it — color, repetition, and the quiet geometry of thread.</p>
+    </div>
+
+    <!-- Featured piece -->
+    <!-- TODO: adjust --ar (crop) and --pos (focal point) once you see the real artwork in place -->
+    <div class="gallery-featured">
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="cielo%20y%20flor.jpeg"
+              data-title="Cielo y flor"
+              data-desc="Digital art. Part of an ongoing series exploring color and the quiet geometry of pixels."
+              data-note="Look for the way the sky breaks into petals near the center.">
+        <span class="frame" style="--ar: 3 / 2; --pos: 50% 45%;">
+          <img src="cielo%20y%20flor.jpeg" alt="Cielo y flor — digital-media artwork by Komari Studios"
+               width="1600" height="1067" loading="eager" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Cielo y flor</span>
+          <span class="gallery-meta">Digital media · 2025</span>
+          <span class="gallery-note">Look for the way the sky breaks into petals near the center.</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Each piece sets its own crop and focal point via --ar / --pos -->
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="flor%20naranja.jpeg"
+              data-title="Flor naranja"
+              data-desc="Digital art, exploring warm color and repeating floral forms using pixels."
+              data-note="Warm tones repeat in rings, each pass slightly offset from the last.">
+        <span class="frame" style="--ar: 4 / 5; --pos: 50% 40%;">
+          <img src="flor%20naranja.jpeg" alt="Flor naranja — warm-toned floral artwork by Komari Studios"
+               width="800" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Flor naranja</span>
+          <span class="gallery-meta">Digital media · 2025</span>
+          <span class="gallery-note">Warm tones repeat in rings, each pass slightly offset from the last.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-haspopup="dialog"
+              data-full="salio%20el%20sol.jpeg"
+              data-title="Salió el sol"
+              data-desc="Digital art. A study in light, warmth, and the feeling of a new morning using pixels."
+              data-note="The light rises from the lower edge and thins as it reaches the top.">
+        <span class="frame" style="--ar: 1 / 1; --pos: 50% 50%;">
+          <img src="salio%20el%20sol.jpeg" alt="Salió el sol — digital-media artwork by Komari Studios"
+               width="1000" height="1000" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Salió el sol</span>
+          <span class="gallery-meta">Digital media · 2024</span>
+          <span class="gallery-note">The light rises from the lower edge and thins as it reaches the top.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item gallery-item--wide" type="button" aria-haspopup="dialog"
+              data-full="arts.jpg"
+              data-title="Jose Torres, Los Angeles, 2016"
+              data-desc="Studio portrait from a 2016 visit to Los Angeles — part of the studio's ongoing storytelling archive."
+              data-note="A candid pause between setups; the studio's tools frame the subject.">
+        <span class="frame" style="--ar: 3 / 2; --pos: 50% 35%;">
+          <img src="arts.jpg" alt="Jose Torres in the studio, Los Angeles, 2016 — documentary photograph"
+               width="1600" height="1067" loading="lazy" decoding="async"
+               onerror="this.closest('.frame').classList.add('missing')">
+        </span>
+        <span class="gallery-caption">
+          <span class="gallery-title">Jose Torres, Los Angeles</span>
+          <span class="gallery-meta">Photograph · 2016</span>
+          <span class="gallery-note">A candid pause between setups; the studio's tools frame the subject.</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== Studio (full story now follows the work) ===== -->
   <section class="block" id="studio">
     <p class="eyebrow">The Studio</p>
     <h2>Meaningful impact, lovingly crafted.</h2>
@@ -524,78 +614,6 @@
     </div>
   </section>
 
-  <!-- ===== Galería ===== -->
-  <section class="block" id="galeria">
-    <p class="eyebrow">Galería</p>
-    <h2>Selected work</h2>
-    <div class="prose">
-      <p>A small selection of recent commissions and personal work. Select a piece to see it larger.</p>
-    </div>
-
-    <div class="gallery">
-      <!-- TODO: replace alt text and descriptions with accurate medium, dimensions, and context -->
-      <button class="gallery-item" type="button" aria-haspopup="dialog"
-              data-full="cielo%20y%20flor.jpeg"
-              data-title="Cielo y flor"
-              data-desc="Digital art. Part of an ongoing series exploring color, and the quiet geometry of pixels.">
-        <span class="frame">
-          <img src="cielo%20y%20flor.jpeg" alt="Cielo y flor — digital-media artwork by Komari Studios"
-               width="800" height="1000" loading="lazy" decoding="async"
-               onerror="this.closest('.frame').classList.add('missing')">
-        </span>
-        <span class="gallery-caption">
-          <span class="gallery-title">Cielo y flor</span>
-          <span class="gallery-meta">Digital media · 2025</span>
-        </span>
-      </button>
-
-      <button class="gallery-item" type="button" aria-haspopup="dialog"
-              data-full="flor%20naranja.jpeg"
-              data-title="Flor naranja"
-              data-desc="Digital art, exploring warm color and repeating floral forms using pixels.">
-        <span class="frame">
-          <img src="flor%20naranja.jpeg" alt="Flor naranja — warm-toned floral artwork by Komari Studios"
-               width="800" height="1000" loading="lazy" decoding="async"
-               onerror="this.closest('.frame').classList.add('missing')">
-        </span>
-        <span class="gallery-caption">
-          <span class="gallery-title">Flor naranja</span>
-          <span class="gallery-meta">Digital media · 2025</span>
-        </span>
-      </button>
-
-      <button class="gallery-item" type="button" aria-haspopup="dialog"
-              data-full="salio%20el%20sol.jpeg"
-              data-title="Salió el sol"
-              data-desc="Digital art. A study in light, warmth, and the feeling of a new morning using pixels">
-        <span class="frame">
-          <img src="salio%20el%20sol.jpeg" alt="Salió el sol — digital-media artwork by Komari Studios"
-               width="800" height="1000" loading="lazy" decoding="async"
-               onerror="this.closest('.frame').classList.add('missing')">
-        </span>
-        <span class="gallery-caption">
-          <span class="gallery-title">Salió el sol</span>
-          <span class="gallery-meta">Digital media · 2024</span>
-        </span>
-      </button>
-
-      <button class="gallery-item" type="button" aria-haspopup="dialog"
-              data-full="arts.jpg"
-              data-title="Jose Torres, Los Angeles, 2016"
-              data-desc="Studio portrait from a 2016 visit to Los Angeles — part of the studio's ongoing storytelling archive.">
-        <span class="frame">
-          <img src="arts.jpg" alt="Jose Torres in the studio, Los Angeles, 2016 — documentary photograph"
-               width="800" height="1000" loading="lazy" decoding="async"
-               onerror="this.closest('.frame').classList.add('missing')">
-        </span>
-        <span class="gallery-caption">
-          <span class="gallery-title">Jose Torres, Los Angeles</span>
-          <span class="gallery-meta">Photograph · 2016</span>
-        </span>
-      </button>
-    </div>
-  </section>
-
   <!-- ===== Tiendita ===== -->
   <section class="block" id="tiendita">
     <p class="eyebrow">Tiendita y Galería</p>
@@ -610,7 +628,7 @@
       <span class="soon">Opening soon</span>
       <p>Want to know when the doors open? Send us a note and we’ll add you to the list.</p>
       <p>
-        <a class="btn" href="mailto:holakomaristudios@gmail.com?subject=Notify%20me%20when%20the%20tiendita%20opens&amp;body=Hi%20Komari%20Studios%2C%0A%0AI%27d%20love%20to%20be%20notified%20when%20the%20tiendita%20opens.%0A%0AThank%20you!">Notify me</a>
+        <a class="btn" href="mailto:holakomaristudios@gmail.com?subject=Notify%20me%20when%20the%20tiendita%20opens&amp;body=Hi%20Komari%20Studios%2C%0A%0AI%27d%20love%20to%20be%20notified%20when%20the%20tiendita%20opens.%0A%0AThank%20you!">Email me when the shop opens</a>
       </p>
       <!-- When a form backend is available, swap the mailto above for a real email capture form. -->
     </div>
@@ -626,7 +644,7 @@
       <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
       <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
     </ul>
-    <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and all other inquiries are welcome.</p>
+    <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and wholesale inquiries are all welcome.</p>
   </section>
 </main>
 
@@ -639,6 +657,7 @@
     <img id="lb-img" alt="">
     <h3 id="lb-title"></h3>
     <p id="lb-desc"></p>
+    <p id="lb-note" class="lightbox-note"></p>
   </div>
 </dialog>
 
@@ -652,7 +671,7 @@
     var hero = document.getElementById('top');
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
 
-    /* --- Reveal the quiet nav once the opening page scrolls away --- */
+    /* --- Reveal the quiet nav once the opening scrolls away --- */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         nav.classList.toggle('show', !entries[0].isIntersecting);
@@ -690,6 +709,7 @@
     var lbImg = document.getElementById('lb-img');
     var lbTitle = document.getElementById('lb-title');
     var lbDesc = document.getElementById('lb-desc');
+    var lbNote = document.getElementById('lb-note');
 
     if (lightbox && typeof lightbox.showModal === 'function') {
       Array.prototype.forEach.call(document.querySelectorAll('.gallery-item'), function (item) {
@@ -699,6 +719,8 @@
           lbImg.alt = thumb ? thumb.alt : '';
           lbTitle.textContent = item.dataset.title || '';
           lbDesc.textContent = item.dataset.desc || '';
+          lbNote.textContent = item.dataset.note || '';
+          lbNote.hidden = !item.dataset.note;
           lightbox.showModal();
         });
       });
@@ -708,11 +730,12 @@
         if (event.target === lightbox) lightbox.close();
       });
 
-      /* Clear the image when closed so nothing lingers in memory */
+      /* Clear content when closed so nothing lingers */
       lightbox.addEventListener('close', function () {
         lbImg.removeAttribute('src');
         lbTitle.textContent = '';
         lbDesc.textContent = '';
+        lbNote.textContent = '';
       });
     } else {
       /* Fallback: open the full image directly if <dialog> is unsupported */
