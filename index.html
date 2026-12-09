@@ -1,11 +1,20 @@
- <!doctype html>
+ 
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komari Studios — Mindful art, design &amp; storytelling</title>
-<meta name="description" content="Komari Studios is an independent art and design studio crafting objects and stories - with patience and intention. Based in California, working everywhere.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23B65C3E'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%237F8B6F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23C9A35C'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23C27A62'/%3E%3C/svg%3E">
+<meta name="description" content="Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention. Based in California, working everywhere.">
+
+<!-- Social sharing metadata (replace og:image with a full https:// URL once hosted) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Komari Studios — Mindful art, design &amp; storytelling">
+<meta property="og:description" content="An independent art and design studio crafting objects and stories — with patience and intention.">
+<meta property="og:image" content="arts.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23D9532F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%235FAF4A'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23EBAE22'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23EE7E4E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
@@ -14,18 +23,18 @@
     --paper: #FFFFFF;
     --paper-deep: #F6F4F8;
     --ink: #2B1A3D;
-    --ink-soft: #5E5070;          /* darkened from #6E5F80 for stronger contrast */
+    --ink-soft: #5E5070;
     --line: #ECE8F1;
-    --focus: #8F3218;             /* high-contrast focus ring */
+    --focus: #8F3218;
 
-    /* ring palette, taken from the opening page template */
+    /* ring palette */
     --ring-clay: #D9532F;
     --ring-sage: #5FAF4A;
     --ring-ochre: #EBAE22;
     --ring-terracotta: #EE7E4E;
     --ring-stone: #7F8FE0;
     --ring-flax: #F2A47A;
-    --clay-ink: #A9441F;          /* darkened clay for small text on white (~5.9:1) */
+    --clay-ink: #A9441F;
 
     --serif: "Noto Serif", Georgia, "Times New Roman", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -100,8 +109,15 @@
     border-color: var(--ink);
   }
   .btn-primary:hover { background: transparent; color: var(--ink); }
-  .btn-ghost { border-color: var(--line); color: var(--ink-soft); }
-  .btn-ghost:hover { background: transparent; border-color: var(--ink); color: var(--ink); }
+  .btn-ghost {
+    border-color: rgba(43, 26, 61, 0.3);
+    color: var(--ink-soft);
+  }
+  .btn-ghost:hover {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
 
   /* ---------- Opening ---------- */
   .hero {
@@ -147,8 +163,8 @@
     margin-top: var(--s4);
   }
 
-  /* gentle draw in on load — text shows immediately */
-  .mark .r { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2.4s ease forwards; }
+  /* gentle draw in on load — uses pathLength="100" for even timing */
+  .mark .r { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 2.2s ease forwards; }
   .mark .r:nth-child(2) { animation-delay: .15s; }
   .mark .r:nth-child(3) { animation-delay: .3s; }
   .mark .r:nth-child(4) { animation-delay: .45s; }
@@ -170,7 +186,7 @@
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     transform: translateY(-100%);
-    visibility: hidden;          /* not focusable while offscreen */
+    visibility: hidden;
     transition: transform .4s ease, visibility 0s linear .4s;
     z-index: 10;
   }
@@ -210,7 +226,7 @@
     margin: 0 auto;
     padding: clamp(72px, 10vw, 120px) var(--s3);
     border-top: 1px solid var(--line);
-    scroll-margin-top: 84px;    /* keeps anchored sections clear of the fixed nav */
+    scroll-margin-top: 84px;
   }
   .eyebrow {
     font-size: 12px;
@@ -256,7 +272,6 @@
   }
 
   /* ---------- Gallery ---------- */
-  .gallery-featured { margin-top: var(--s5); }
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -280,7 +295,7 @@
   .gallery-item .frame {
     position: relative;
     display: block;
-    aspect-ratio: var(--ar, 4 / 5);   /* each piece sets its own crop */
+    aspect-ratio: var(--ar, 4 / 5);
     background: var(--paper-deep);
     overflow: hidden;
   }
@@ -288,7 +303,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--pos, 50% 50%);  /* and its own focal point */
+    object-position: var(--pos, 50% 50%);
     transition: transform .8s ease;
   }
   .gallery-item:hover img { transform: scale(1.02); }
@@ -338,7 +353,7 @@
     border: 0;
     padding: 0;
     width: min(92vw, 760px);
-    max-height: 88vh;
+    max-height: 90vh;
     overflow: auto;
     background: var(--paper);
     color: var(--ink);
@@ -348,13 +363,14 @@
     background: rgba(43, 26, 61, 0.55);
     backdrop-filter: blur(3px);
   }
-  .lightbox-inner { padding: var(--s3) var(--s3) var(--s4); }
+  .lightbox-inner { padding: var(--s2) var(--s3) var(--s4); }
   .lightbox-close {
     display: block;
     margin-left: auto;
+    min-height: 44px;
     background: none;
     border: 0;
-    padding: 6px 2px;
+    padding: 10px 4px;
     font-family: var(--sans);
     font-size: 12px;
     letter-spacing: 0.16em;
@@ -363,7 +379,15 @@
     cursor: pointer;
   }
   .lightbox-close:hover { color: var(--ink); }
-  .lightbox img { width: 100%; height: auto; margin: var(--s2) 0 var(--s3); }
+  .lightbox img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 65vh;
+    height: auto;
+    object-fit: contain;
+    margin: var(--s1) auto var(--s3);
+  }
   .lightbox h3 {
     font-family: var(--serif);
     font-weight: 400;
@@ -448,15 +472,15 @@
     .wordmark { font-size: 28px; letter-spacing: 0.28em; margin-right: -0.28em; }
     .hero-lede { margin-left: auto; margin-right: auto; }
     .hero-actions { justify-content: center; }
-    .nav { justify-content: space-between; }
+    .nav { justify-content: space-between; padding: 8px 16px; }
     .nav-brand { display: block; font-size: 11px; letter-spacing: 0.18em; }
-    .nav-links { gap: 12px; }
-    .nav-links a { font-size: 10px; letter-spacing: 0.07em; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 11px; letter-spacing: 0.08em; padding: 10px 2px; }
     .gallery-grid { grid-template-columns: 1fr; }
     .gallery-item--wide { grid-column: auto; }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 480px) {
     .nav-brand { display: none; }
     .nav { justify-content: center; }
   }
@@ -489,20 +513,20 @@
 <header class="hero" id="top">
   <svg class="mark" viewBox="0 0 300 300" role="img" aria-label="Komari Studios temari mark">
     <g stroke-width="2.2">
-      <ellipse class="r" cx="150" cy="150" rx="135" ry="44" transform="rotate(-28 150 150)" stroke="var(--ring-stone)" stroke-opacity="0.55"/>
-      <ellipse class="r" cx="150" cy="150" rx="135" ry="44" transform="rotate(28 150 150)" stroke="var(--ring-stone)"/>
-      <ellipse class="r" cx="150" cy="150" rx="45" ry="135" stroke="var(--ring-flax)"/>
-      <ellipse class="r" cx="150" cy="150" rx="135" ry="78" transform="rotate(-60 150 150)" stroke="var(--ring-terracotta)" stroke-width="2.8"/>
-      <ellipse class="r" cx="150" cy="150" rx="135" ry="78" transform="rotate(60 150 150)" stroke="var(--ring-ochre)" stroke-width="2.8"/>
-      <ellipse class="r" cx="150" cy="150" rx="135" ry="78" stroke="var(--ring-sage)" stroke-width="3.2"/>
-      <circle  class="r" cx="150" cy="150" r="135" stroke="var(--ring-clay)" stroke-width="3.2"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="44" transform="rotate(-28 150 150)" stroke="var(--ring-stone)" stroke-opacity="0.55"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="44" transform="rotate(28 150 150)" stroke="var(--ring-stone)"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="45" ry="135" stroke="var(--ring-flax)"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" transform="rotate(-60 150 150)" stroke="var(--ring-terracotta)" stroke-width="2.8"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" transform="rotate(60 150 150)" stroke="var(--ring-ochre)" stroke-width="2.8"/>
+      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" stroke="var(--ring-sage)" stroke-width="3.2"/>
+      <circle  class="r" pathLength="100" cx="150" cy="150" r="135" stroke="var(--ring-clay)" stroke-width="3.2"/>
     </g>
   </svg>
 
   <div class="hero-text">
     <h1 class="wordmark"><span>Komari</span><span>Studios</span></h1>
     <p class="tagline">Mindful art, design &amp; storytelling</p>
-    <p class="hero-lede">Komari Studios is an independent art and design studio crafting objects and stories - with patience and intention.</p>
+    <p class="hero-lede">Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#galeria">Galería de Arte</a>
       <a class="btn btn-ghost" href="#contacto">Let's talk story!</a>
@@ -511,54 +535,49 @@
 </header>
 
 <main id="main">
-  <!-- ===== Galería (moved ahead of the full studio story) ===== -->
+  <!-- ===== Galería ===== -->
   <section class="block" id="galeria">
     <p class="eyebrow">Galería</p>
-    <div class="prose">
-      <p></p>
-    </div>
-    
-      <button class="gallery-item gallery-item--wide" type="button" aria-haspopup="dialog"
-              data-full="arts.jpg"
-              data-title="Jose Torres, Barnsdall Art Park - Los Angeles, 2016"
-              data-desc="Studio portrait from a 2016 visit to Barnsdall Art Park in Los Angeles — part of the studio's ongoing storytelling archive."
-             >
-        <span class="frame" style="--ar: 3 / 2; --pos: 50% 35%;">
-          <img src="arts.jpg" alt="Jose Torres at Barnsdall Art Park, Los Angeles, 2016 — documentary photograph"
-               width="1600" height="1067" loading="lazy" decoding="async"
-               onerror="this.closest('.frame').classList.add('missing')">
-        </span>
-        <span class="gallery-caption">
-          <span class="gallery-title">Jose Torres, Barnsdall Art Park - Los Angeles</span>
-          <span class="gallery-meta">Photograph · 2016</span>
-         
-        </span>
-      </button>
-    </div>
+    <h2>Selected works from the studio archive.</h2>
+
+    <button class="gallery-item gallery-item--wide" type="button" aria-haspopup="dialog"
+            data-full="arts.jpg"
+            data-title="Jose Torres, Barnsdall Art Park — Los Angeles, 2016"
+            data-desc="Studio portrait from a 2016 visit to Barnsdall Art Park in Los Angeles — part of the studio's ongoing storytelling archive.">
+      <span class="frame" style="--ar: 3 / 2; --pos: 50% 35%;">
+        <img src="arts.jpg" alt="Jose Torres at Barnsdall Art Park, Los Angeles, 2016 — documentary photograph"
+             width="1600" height="1067" decoding="async"
+             onerror="this.closest('.frame').classList.add('missing')">
+      </span>
+      <span class="gallery-caption">
+        <span class="gallery-title">Jose Torres, Barnsdall Art Park — Los Angeles</span>
+        <span class="gallery-meta">Photograph · 2016</span>
+      </span>
+    </button>
   </section>
 
-  <!-- ===== Studio (full story now follows the work) ===== -->
+  <!-- ===== Studio ===== -->
   <section class="block" id="studio">
     <p class="eyebrow">The Studio</p>
     <h2>Meaningful impact, lovingly crafted.</h2>
     <div class="prose">
-      <p>Komari Studios is an independent creative studio focused on mindful art, design, and storytelling.</p>
+      <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
     </div>
 
     <figure class="name-mark">
-      <img src="komari_kanji.png" width="434" height="148" alt="小鞠, the kanji for komari, painted in brush script">
-      <figcaption><span lang="ja">小</span> ko – small, <span lang="ja">鞠</span> mari – ball</figcaption>
+      <img src="komari_kanji.png" width="434" height="148" decoding="async" alt="小鞠, the kanji for komari, painted in brush script">
+      <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
     </figure>
 
     <div class="prose">
-      <p>Our name <span class="kanji">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
+      <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
       <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
     </div>
   </section>
 
   <!-- ===== Tiendita ===== -->
   <section class="block" id="tiendita">
-    <p class="eyebrow">Tiendita </p>
+    <p class="eyebrow">Tiendita</p>
     <h2>A small shop for prints, objects, and the work of artists we admire.</h2>
     <div class="prose">
       <p>We are preparing a curated tiendita of original prints and handmade pieces, alongside a gallery space featuring other artists.</p>
@@ -582,7 +601,6 @@
     <h2>Commissions, collaborations, or just a conversation.</h2>
 
     <ul class="contact-list">
-      <!-- REPLACE with the studio email address -->
       <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
       <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
     </ul>
@@ -613,6 +631,22 @@
     var hero = document.getElementById('top');
     var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
 
+    function setActiveLink(id) {
+      links.forEach(function (link) {
+        var on = link.getAttribute('href') === id;
+        link.classList.toggle('active', on);
+        if (on) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function atPageBottom() {
+      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    }
+
     /* --- Reveal the quiet nav once the opening scrolls away --- */
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -629,21 +663,23 @@
 
     if ('IntersectionObserver' in window && sections.length) {
       var spy = new IntersectionObserver(function (entries) {
+        if (atPageBottom()) {
+          setActiveLink('#' + sections[sections.length - 1].id);
+          return;
+        }
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = '#' + entry.target.id;
-          links.forEach(function (link) {
-            var on = link.getAttribute('href') === id;
-            link.classList.toggle('active', on);
-            if (on) {
-              link.setAttribute('aria-current', 'true');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
+          if (entry.isIntersecting) {
+            setActiveLink('#' + entry.target.id);
+          }
         });
       }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
       sections.forEach(function (section) { spy.observe(section); });
+
+      window.addEventListener('scroll', function () {
+        if (atPageBottom()) {
+          setActiveLink('#' + sections[sections.length - 1].id);
+        }
+      }, { passive: true });
     }
 
     /* --- Gallery lightbox --- */
