@@ -1,3 +1,4 @@
+
  <!doctype html>
 <html lang="en">
 <head>
@@ -516,6 +517,31 @@
     color: var(--ink-soft);
   }
 
+  /* ---------- What we do ---------- */
+  .offer-grid {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+  }
+  .offer h3 {
+    font-family: var(--serif); font-weight: 400; font-size: 20px;
+    letter-spacing: 0.03em; margin: var(--s2) 0 var(--s1);
+  }
+  .offer p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .offer-dot { display: block; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c); }
+  .artist-intro { max-width: 620px; margin: 0 0 var(--s5); color: var(--ink-soft); font-style: italic; }
+
+  /* ---------- Sign-up form ---------- */
+  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s2); max-width: 520px; }
+  .signup label { flex-basis: 100%; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .signup input {
+    flex: 1 1 240px; min-height: 46px; padding: 10px 14px;
+    font: inherit; font-size: 15px; color: var(--ink);
+    border: 1px solid rgba(43, 26, 61, 0.3); background: var(--paper); border-radius: 0;
+  }
+  .signup input:focus { border-color: var(--ink); }
+  .signup-status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--ink-soft); min-height: 1.5em; }
+
   /* ---------- Small screens ---------- */
   @media (max-width: 720px) {
     .hero {
@@ -536,6 +562,7 @@
     .gallery-item--wide { grid-column: auto; }
     .artist-grid { grid-template-columns: 1fr; row-gap: var(--s3); }
     .artist-portrait { max-width: 140px; }
+    .offer-grid { grid-template-columns: 1fr; }
   }
 
   /* On the smallest phones the brand name stays visible, stacked above the links */
@@ -571,9 +598,10 @@
 <nav class="nav" id="nav" aria-label="Main">
   <a class="nav-brand" href="#top">Komari Studios</a>
   <div class="nav-links">
+    <a href="#studio">Studio</a>
+    <a href="#servicios">What we do</a>
     <a href="#galeria">Galería</a>
     <a href="#artista">Artist</a>
-    <a href="#studio">Studio</a>
     <a href="#tiendita">Tiendita</a>
     <a href="#contacto">Contact</a>
   </div>
@@ -598,13 +626,57 @@
     <p class="tagline">Mindful art, design &amp; storytelling</p>
     <p class="hero-lede">Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#galeria">Galería de Arte</a>
+      <a class="btn btn-primary" href="#servicios">What we do</a>
+      <a class="btn btn-ghost" href="#galeria">Galería de Arte</a>
       <a class="btn btn-ghost" href="#contacto">Let's talk story!</a>
     </div>
   </div>
 </header>
 
 <main id="main">
+  <!-- ===== Studio ===== -->
+  <section class="block" id="studio">
+    <p class="eyebrow">The Studio</p>
+    <h2>Meaningful impact, lovingly crafted.</h2>
+    <div class="prose">
+      <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
+    </div>
+
+    <figure class="name-mark">
+      <img src="komari_kanji.png" width="434" height="148" decoding="async" alt="小鞠, the kanji for komari, painted in brush script">
+      <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
+    </figure>
+
+    <div class="prose">
+      <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
+      <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
+    </div>
+  </section>
+
+  <!-- ===== What we do ===== -->
+  <section class="block" id="servicios">
+    <p class="eyebrow">What we do</p>
+    <h2>Small studio, three ways to collaborate.</h2>
+    <ul class="offer-grid">
+      <li class="offer">
+        <span class="offer-dot" style="--c: var(--ring-clay);" aria-hidden="true"></span>
+        <h3>Art &amp; commissions</h3>
+        <p>Original artwork, prints, and commissioned pieces made by hand with heart fire .</p>
+      </li>
+      <li class="offer">
+        <span class="offer-dot" style="--c: var(--ring-sage);" aria-hidden="true"></span>
+        <h3>Design</h3>
+        <p>Thoughtful identity, print, and visual design for small businesses, makers, and community projects.</p>
+      </li>
+      <li class="offer">
+        <span class="offer-dot" style="--c: var(--ring-ochre);" aria-hidden="true"></span>
+        <h3>Storytelling</h3>
+        <p>Photography, writing, and visual stories that document people, places, and the things they make.</p>
+      </li>
+    </ul>
+    <p style="margin-top: var(--s5);"><a class="btn" href="#contacto">Start a project</a></p>
+  </section>
+
   <!-- ===== Galería ===== -->
   <section class="block" id="galeria">
     <p class="eyebrow">Galería</p>
@@ -630,6 +702,7 @@
   <section class="block" id="artista">
     <p class="eyebrow">Featured Artista</p>
     <h2>Meet Kosei, our featured artist.</h2>
+    <p class="artist-intro">Each season we spotlight a young artist from our family and community, because the joy of making starts early.</p>
 
     <div class="artist-grid">
       <figure class="artist-portrait">
@@ -658,30 +731,11 @@
                  onerror="this.closest('.img-slot').classList.add('missing')">
           </span>
           <span class="gallery-caption">
-            <span class="gallery-title">Ode to the No. 2 Pencil - Lego Sculptures, 2026</span>
-            <span class="gallery-meta">Kosei K. Mori Torres</span>
+            <span class="gallery-title">Ode to the No. 2 Pencil</span>
+            <span class="gallery-meta">Lego sculptures · 2026 · Kosei K. Mori Torres</span>
           </span>
         </button>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== Studio ===== -->
-  <section class="block" id="studio">
-    <p class="eyebrow">The Studio</p>
-    <h2>Meaningful impact, lovingly crafted.</h2>
-    <div class="prose">
-      <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
-    </div>
-
-    <figure class="name-mark">
-      <img src="komari_kanji.png" width="434" height="148" decoding="async" alt="小鞠, the kanji for komari, painted in brush script">
-      <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
-    </figure>
-
-    <div class="prose">
-      <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
-      <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
     </div>
   </section>
 
@@ -697,11 +751,16 @@
     
       </ul>
       <span class="soon">Opening soon</span>
-      <p>Want to know when the doors open? Send us a note and we’ll add you to the list.</p>
-      <p>
-        <a class="btn" href="mailto:holakomaristudios@gmail.com?subject=Notify%20me%20when%20the%20tiendita%20opens&amp;body=Hi%20Komari%20Studios%2C%0A%0AI%27d%20love%20to%20be%20notified%20when%20the%20tiendita%20opens.%0A%0AThank%20you!">Email me when the shop opens</a>
-      </p>
-      <!-- When a form backend is available, swap the mailto above for a real email capture form. -->
+      <p>Want to know when the doors open? Leave your email and we’ll add you to the list.</p>
+      <!--
+       
+      -->
+      <form class="signup" id="signup" data-endpoint="" novalidate>
+        <label for="signup-email">Your email</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn btn-primary" type="submit">Notify me</button>
+        <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -835,9 +894,43 @@
       });
     }
 
+    /* --- Tiendita sign-up --- */
+    var form = document.getElementById('signup');
+    if (form) {
+      var status = document.getElementById('signup-status');
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var input = form.querySelector('input[type=email]');
+        var email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          status.textContent = 'Please enter a valid email address.';
+          input.focus();
+          return;
+        }
+        var endpoint = form.dataset.endpoint;
+        if (!endpoint) {
+          window.location.href = 'mailto:holakomaristudios@gmail.com?subject=' +
+            encodeURIComponent('Notify me when the tiendita opens') + '&body=' +
+            encodeURIComponent('Please add ' + email + ' to the tiendita list. Thank you!');
+          return;
+        }
+        status.textContent = 'Sending…';
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, list: 'tiendita' })
+        }).then(function (res) {
+          if (!res.ok) throw new Error();
+          form.reset();
+          status.textContent = 'Thank you! We’ll email you when the tiendita opens.';
+        }).catch(function () {
+          status.textContent = 'Something went wrong. Please email holakomaristudios@gmail.com instead.';
+        });
+      });
+    }
+
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
 </body>
 </html>
- 
