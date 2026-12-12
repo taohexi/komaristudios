@@ -1,5 +1,3 @@
-
- 
  <!doctype html>
 <html lang="en">
 <head>
@@ -7,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komari Studios — Mindful art, design &amp; storytelling</title>
 <meta name="description" content="Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention. Based in California, working everywhere.">
-
-<!-- Social sharing metadata (og:image must be a full https:// URL; confirm arts.jpg is uploaded to the site root) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://komaristudios.com/">
 <meta property="og:title" content="Komari Studios — Mindful art, design &amp; storytelling">
@@ -19,11 +15,10 @@
 <meta name="twitter:title" content="Komari Studios — Mindful art, design &amp; storytelling">
 <meta name="twitter:description" content="An independent art and design studio crafting objects and stories — with patience and intention.">
 <meta name="twitter:image" content="https://komaristudios.com/arts.jpg">
-
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23D9532F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%235FAF4A'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23EBAE22'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23EE7E4E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;family=Noto+Serif:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FFFFFF;
@@ -32,8 +27,6 @@
     --ink-soft: #5E5070;
     --line: #ECE8F1;
     --focus: #8F3218;
-
-    /* ring palette */
     --ring-clay: #D9532F;
     --ring-sage: #5FAF4A;
     --ring-ochre: #EBAE22;
@@ -41,18 +34,11 @@
     --ring-stone: #7F8FE0;
     --ring-flax: #F2A47A;
     --clay-ink: #A9441F;
-
     --serif: "Noto Serif", Georgia, "Times New Roman", serif;
+    --jp: "Noto Serif JP", "Noto Serif", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-    /* 8px spacing scale */
-    --s1: 8px;
-    --s2: 16px;
-    --s3: 24px;
-    --s4: 32px;
-    --s5: 48px;
-    --s6: 64px;
-    --s7: 96px;
+    --rail: 88px;
+    --gutter: clamp(24px, 5.5vw, 88px);
   }
 
   * { box-sizing: border-box; }
@@ -62,832 +48,1052 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   }
+  ::selection { background: var(--ring-ochre); color: var(--ink); }
   a { color: inherit; }
-  img { max-width: 100%; display: block; }
-
-  /* ---------- Accessibility helpers ---------- */
-  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  img, canvas { display: block; max-width: 100%; }
+  button, input { font: inherit; }
+  :where(a, button, input, [tabindex]):focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline-offset: 4px;
   }
   .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    z-index: 100;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 12px 20px;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-  .skip-link:focus {
-    left: var(--s2);
-    top: var(--s2);
-  }
-
-  /* ---------- Buttons ---------- */
-  .btn {
-    display: inline-block;
-    padding: 13px 26px;
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border: 1px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background .3s ease, color .3s ease, border-color .3s ease;
-  }
-  .btn:hover { background: var(--ink); color: var(--paper); }
-  .btn-primary {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-  .btn-primary:hover { background: transparent; color: var(--ink); }
-  .btn-ghost {
-    border-color: rgba(43, 26, 61, 0.3);
-    color: var(--ink-soft);
-  }
-  .btn-ghost:hover {
-    background: transparent;
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  /* ---------- Opening ---------- */
-  .hero {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: center;
-    align-items: center;
-    column-gap: clamp(48px, 9vw, 120px);
-    padding: clamp(56px, 9vw, 104px) var(--s3) clamp(56px, 9vw, 112px);
-  }
-  .mark { width: clamp(180px, 20vw, 240px); height: auto; overflow: visible; }
-  .mark ellipse, .mark circle { fill: none; vector-effect: non-scaling-stroke; }
-
-  .wordmark {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(30px, 3.2vw, 38px);
-    letter-spacing: 0.32em;
-    line-height: 1.32;
-    margin: 0;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-  .wordmark span { display: block; }
-  .tagline {
-    margin: var(--s3) 0 0;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    color: var(--ink-soft);
-  }
-  .hero-lede {
-    margin: var(--s2) 0 0;
-    max-width: 34ch;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-    text-wrap: pretty;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: var(--s4);
-  }
-
-  /* gentle draw in on load — uses pathLength="100" for even timing */
-  .mark .r { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 2.2s ease forwards; }
-  .mark .r:nth-child(2) { animation-delay: .15s; }
-  .mark .r:nth-child(3) { animation-delay: .3s; }
-  .mark .r:nth-child(4) { animation-delay: .45s; }
-  .mark .r:nth-child(5) { animation-delay: .6s; }
-  .mark .r:nth-child(6) { animation-delay: .75s; }
-  .mark .r:nth-child(7) { animation-delay: .9s; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-
-  /* ---------- Quiet nav (appears after the opening) ---------- */
-  .nav {
     position: fixed;
-    inset: 0 0 auto 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--s2);
-    padding: 16px clamp(16px, 4vw, 48px);
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-    transform: translateY(-100%);
-    visibility: hidden;
-    transition: transform .4s ease, visibility 0s linear .4s;
-    z-index: 10;
-  }
-  .nav.show {
-    transform: none;
-    visibility: visible;
-    transition: transform .4s ease, visibility 0s;
-  }
-  .nav-brand {
-    font-family: var(--serif);
-    font-size: 14px;
-    letter-spacing: 0.28em;
+    left: 16px;
+    top: 16px;
+    z-index: 200;
+    transform: translateY(-180%);
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
     text-decoration: none;
+  }
+  .skip-link:focus { transform: none; }
+
+  /* A thread-thin index remains beside the composition. */
+  .rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    width: var(--rail);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 20px;
+    background: rgba(255,255,255,.94);
+    border-right: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+  }
+  .rail-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+  }
+  .rail-kanji { font-family: var(--jp); font-size: 24px; letter-spacing: .12em; }
+  .rail-word {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+  }
+  .rail-nav { display: flex; flex-direction: column; gap: 10px; }
+  .rail-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-height: 44px;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .rail-number {
+    font-size: 10px;
+    letter-spacing: .08em;
+    transition: color .25s ease;
+  }
+  .rail-link::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--ring-clay);
+    transform: scale(0);
+    transition: transform .25s ease;
+  }
+  .rail-link:hover .rail-number,
+  .rail-link.active .rail-number { color: var(--ink); }
+  .rail-link.active::after { transform: scale(1); }
+  .rail-label {
+    position: absolute;
+    left: 58px;
+    padding: 5px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+    letter-spacing: .12em;
     text-transform: uppercase;
     white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-5px);
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
   }
-  .nav-links { display: flex; gap: clamp(16px, 3vw, 36px); }
-  .nav-links a {
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    text-decoration: none;
+  .rail-link:hover .rail-label,
+  .rail-link:focus-visible .rail-label { opacity: 1; transform: none; }
+  .rail-foot {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
     color: var(--ink-soft);
-    padding: 4px 0;
-    border-bottom: 1px solid transparent;
-    transition: color .25s ease, border-color .25s ease;
+    font-size: 9px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
   }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a.active {
-    color: var(--ink);
-    border-bottom-color: var(--ring-clay);
-  }
+  .site { margin-left: var(--rail); overflow: clip; }
 
-  /* ---------- Sections ---------- */
-  section.block {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: clamp(72px, 10vw, 120px) var(--s3);
-    border-top: 1px solid var(--line);
-    scroll-margin-top: 84px;
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 28px var(--gutter) 36px;
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+  }
+  .hero-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .hero-center {
+    position: relative;
+    min-height: clamp(430px, 51vw, 680px);
+    display: grid;
+    place-items: center;
+  }
+  .hero-heading {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(74px, 14.8vw, 224px);
+    font-weight: 400;
+    letter-spacing: -.075em;
+    line-height: .76;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .hero-heading span:first-child { text-align: left; }
+  .hero-heading span:last-child { text-align: right; }
+  .hero-ball {
+    position: relative;
+    z-index: 2;
+    width: clamp(290px, 40vw, 510px);
+    margin: 0;
+  }
+  .hero-ball canvas { width: 100%; height: auto; aspect-ratio: 1; }
+  .breath {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 9px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 2.4s ease;
+  }
+  .breath.on { opacity: .72; }
+  .hero-coordinate {
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    z-index: 3;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    color: var(--ink-soft);
+    font-size: 9px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+  }
+  .thread-field {
+    position: absolute;
+    right: 17px;
+    top: 19%;
+    bottom: 19%;
+    z-index: 1;
+    display: flex;
+    gap: 5px;
+    opacity: .65;
+    pointer-events: none;
+  }
+  .thread-field i { width: 1px; height: 100%; background: var(--thread); }
+  .hero-bottom {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: end;
+  }
+  .tagline {
+    margin: 0 0 12px;
+    color: var(--clay-ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .hero-lede { max-width: 48ch; margin: 0; text-wrap: pretty; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    line-height: 1.3;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+  }
+  .button:hover { background: var(--ink); color: var(--paper); }
+  .button-primary { background: var(--ink); color: var(--paper); }
+  .button-primary:hover { background: transparent; color: var(--ink); }
+  .button-light { border-color: var(--paper); color: var(--paper); }
+  .button-light:hover { background: var(--paper); color: var(--ink); }
+
+  .section {
+    position: relative;
+    padding: clamp(88px, 11vw, 168px) var(--gutter);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(120px, 2fr) minmax(0, 8fr);
+    gap: 32px;
+    align-items: start;
   }
   .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
+    margin: 10px 0 0;
     color: var(--ink-soft);
-    margin: 0 0 var(--s3);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
   }
   h2 {
+    margin: 0;
+    max-width: 15ch;
     font-family: var(--serif);
+    font-size: clamp(40px, 5.8vw, 86px);
     font-weight: 400;
-    font-size: clamp(26px, 3vw, 34px);
-    letter-spacing: 0.04em;
-    line-height: 1.3;
-    margin: 0 0 var(--s4);
+    letter-spacing: -.045em;
+    line-height: 1.06;
     text-wrap: balance;
   }
-  .prose { max-width: 620px; }
-  .prose p { margin: 0 0 1.2em; text-wrap: pretty; }
+  .prose p { margin: 0 0 1.25em; text-wrap: pretty; }
   .prose p:last-child { margin-bottom: 0; }
-  .kanji {
-    font-family: var(--serif);
-    font-size: 15px;
-    letter-spacing: 0.2em;
-    color: var(--clay-ink);
-  }
 
-  .name-mark {
-    margin: clamp(48px, 7vw, 80px) auto;
-    max-width: 620px;
+  /* The name becomes an oversized two-character composition. */
+  .studio-intro {
+    max-width: 610px;
+    margin: 64px 0 0 25%;
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.65;
+  }
+  .name-study {
+    position: relative;
+    margin: clamp(76px, 10vw, 144px) 0;
+  }
+  .name-glyphs {
+    display: grid;
+    grid-template-columns: 1fr minmax(48px, 10vw) 1fr;
+    align-items: center;
+  }
+  .glyph {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(210px, 29vw, 430px);
+    font-family: var(--jp);
+    font-size: clamp(150px, 23vw, 340px);
+    line-height: 1;
+  }
+  .glyph::before {
+    content: "";
+    position: absolute;
+    width: 72%;
+    aspect-ratio: 1;
+    border: 1px solid var(--glyph-color);
+    border-radius: 50%;
+    opacity: .55;
+  }
+  .glyph small {
+    position: absolute;
+    bottom: 2%;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+  }
+  .name-join { position: relative; height: 1px; background: var(--ink); opacity: .4; }
+  .name-join::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ring-clay);
+    transform: translate(-50%,-50%);
+  }
+  .name-study figcaption {
+    margin-top: 30px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: .1em;
     text-align: center;
   }
-  .name-mark img {
-    width: min(100%, 434px);
-    height: auto;
-    margin: 0 auto;
-  }
-  .name-mark figcaption {
-    margin-top: 22px;
-    font-size: 15px;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- Gallery ---------- */
-  .gallery-grid {
+  .story-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    align-items: start;
-    gap: clamp(12px, 2vw, 24px);
-    margin-top: clamp(12px, 2vw, 24px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 6vw, 88px);
+    margin-left: 25%;
   }
-  .gallery-item--wide { grid-column: 1 / -1; }
+  .kanji { font-family: var(--jp); color: var(--clay-ink); letter-spacing: .12em; }
 
+  /* Two disciplines, held apart like warp and weft. */
+  .services { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+  .services .eyebrow { color: var(--ring-flax); }
+  .offer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(36px, 6vw, 90px);
+    margin: clamp(72px, 9vw, 128px) 0 64px;
+    padding: 0;
+    list-style: none;
+  }
+  .offer {
+    position: relative;
+    padding-top: 26px;
+    border-top: 1px solid var(--offer-color);
+  }
+  .offer::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--offer-color);
+  }
+  .offer-number { color: var(--offer-color); font-size: 11px; letter-spacing: .2em; }
+  .offer h3 {
+    margin: 40px 0 24px;
+    font-family: var(--serif);
+    font-size: clamp(36px, 4.2vw, 64px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+  }
+  .offer p { max-width: 37ch; margin: 0; color: var(--paper-deep); opacity: .76; }
+
+  /* A single photograph becomes a quiet architectural arch. */
+  .gallery-stage { position: relative; margin-top: clamp(72px, 10vw, 136px); }
+  .gallery-year {
+    position: absolute;
+    left: -2vw;
+    top: -.24em;
+    z-index: 0;
+    color: var(--paper-deep);
+    font-family: var(--serif);
+    font-size: clamp(150px, 28vw, 420px);
+    letter-spacing: -.09em;
+    line-height: .8;
+    pointer-events: none;
+  }
   .gallery-item {
+    position: relative;
+    z-index: 1;
     display: block;
-    width: 100%;
+    width: 85%;
+    margin-left: auto;
     padding: 0;
     border: 0;
     background: none;
-    font: inherit;
     color: inherit;
+    font: inherit;
     text-align: left;
     cursor: zoom-in;
   }
-  .gallery-item .frame {
+  .gallery-frame {
     position: relative;
     display: block;
-    aspect-ratio: var(--ar, 4 / 5);
-    background: var(--paper-deep);
+    aspect-ratio: 3 / 2;
     overflow: hidden;
+    border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+    background: var(--paper-deep);
   }
-  .gallery-item img {
+  .gallery-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: var(--pos, 50% 50%);
-    transition: transform .8s ease;
+    object-position: 50% 35%;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
   }
-  .gallery-item:hover img { transform: scale(1.02); }
-  .gallery-caption {
-    display: block;
-    margin-top: 12px;
-  }
-  .gallery-title {
-    display: block;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 15px;
-    letter-spacing: 0.04em;
-  }
-  .gallery-meta {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .gallery-note {
-    display: block;
-    margin-top: var(--s1);
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 46ch;
-  }
-  /* graceful fallback when an image cannot load */
-  .frame.missing img { display: none; }
-  .frame.missing::after {
+  .gallery-item:hover img { transform: scale(1.018); }
+  .gallery-frame.missing img { display: none; }
+  .gallery-frame.missing::after {
     content: "Image unavailable";
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     color: var(--ink-soft);
-  }
-
-  /* ---------- Featured artist ---------- */
-  .artist-grid {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    column-gap: var(--s5);
-    align-items: start;
-  }
-  .img-slot {
-    position: relative;
-    display: block;
-    background: var(--paper-deep);
-  }
-  .img-slot img { width: 100%; height: auto; }
-  .img-slot.missing { min-height: 120px; }
-  .img-slot.missing img { display: none; }
-  .img-slot.missing::after {
-    content: "Image unavailable";
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
     font-size: 11px;
-    letter-spacing: 0.12em;
+    letter-spacing: .18em;
     text-transform: uppercase;
-    color: var(--ink-soft);
   }
-  .artist-portrait { margin: 0; }
-  .artist-portrait figcaption {
-    margin-top: 10px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
+  .gallery-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
   }
-  .artist-text .prose { max-width: 520px; }
-  .artist-piece {
-    display: block;
-    width: 100%;
-    max-width: 280px;
-    margin: var(--s5) 0 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    cursor: zoom-in;
-  }
-  .artist-piece img { transition: transform .8s ease; }
-  .artist-piece .img-slot { overflow: hidden; }
-  .artist-piece:hover img { transform: scale(1.02); }
+  .gallery-title { font-family: var(--serif); font-size: clamp(18px, 2vw, 26px); font-style: italic; }
+  .gallery-meta { color: var(--ink-soft); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
 
-  /* ---------- Lightbox ---------- */
   .lightbox {
-    border: 0;
+    width: min(92vw, 980px);
+    max-height: 92vh;
+    margin: auto;
     padding: 0;
-    width: min(92vw, 760px);
-    max-height: 90vh;
-    overflow: auto;
+    border: 0;
     background: var(--paper);
     color: var(--ink);
-    margin: auto;
+    overflow: auto;
   }
-  .lightbox::backdrop {
-    background: rgba(43, 26, 61, 0.55);
-    backdrop-filter: blur(3px);
-  }
-  .lightbox-inner { padding: var(--s2) var(--s3) var(--s4); }
+  .lightbox::backdrop { background: rgba(43,26,61,.72); backdrop-filter: blur(6px); }
+  .lightbox-inner { padding: 20px clamp(20px,4vw,48px) 40px; }
   .lightbox-close {
     display: block;
-    margin-left: auto;
     min-height: 44px;
-    background: none;
+    margin-left: auto;
+    padding: 8px 0 8px 16px;
     border: 0;
-    padding: 10px 4px;
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    background: none;
     color: var(--ink-soft);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
     cursor: pointer;
   }
-  .lightbox-close:hover { color: var(--ink); }
-  .lightbox img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    max-height: 65vh;
-    height: auto;
-    object-fit: contain;
-    margin: var(--s1) auto var(--s3);
+  .lightbox img { width: auto; max-width: 100%; max-height: 66vh; height: auto; margin: 8px auto 28px; object-fit: contain; }
+  .lightbox h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 400; }
+  .lightbox p { margin: 0; color: var(--ink-soft); }
+
+  /* The shop is a still, concentric study rather than another animation. */
+  .shop { background: var(--paper-deep); }
+  .shop-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 5fr) minmax(0, 6fr);
+    gap: clamp(48px, 8vw, 120px);
+    align-items: center;
   }
-  .lightbox h3 {
+  .shop-visual {
+    position: relative;
+    min-height: 430px;
+    display: grid;
+    place-items: center;
+  }
+  .shop-rings, .shop-rings span { position: absolute; border: 1px solid; border-radius: 50%; }
+  .shop-rings { width: min(36vw, 390px); aspect-ratio: 1; border-color: var(--ring-clay); }
+  .shop-rings span:nth-child(1) { inset: 8%; border-color: var(--ring-sage); }
+  .shop-rings span:nth-child(2) { inset: 17%; border-color: var(--ring-ochre); }
+  .shop-rings span:nth-child(3) { inset: 27%; border-color: var(--ring-terracotta); }
+  .shop-rings span:nth-child(4) { inset: 38%; border-color: var(--ring-stone); }
+  .soon-word {
+    position: relative;
+    z-index: 1;
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 22px;
-    letter-spacing: 0.03em;
-    margin: 0 0 var(--s1);
-  }
-  .lightbox p { margin: 0; color: var(--ink-soft); font-size: 15px; }
-  .lightbox-note {
-    margin-top: var(--s1) !important;
+    font-size: clamp(86px, 11vw, 164px);
     font-style: italic;
-  }
-
-  /* ---------- Tiendita ---------- */
-  .soon {
-    display: inline-block;
-    margin: var(--s2) 0 var(--s3);
-    padding: 10px 22px;
-    border: 1px solid var(--clay-ink);
+    letter-spacing: -.08em;
+    line-height: 1;
     color: var(--clay-ink);
-    font-size: 12px;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
   }
-  .shop-list {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 var(--s3);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    font-size: 14px;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-  }
-  .shop-list li::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 10px;
-    border-radius: 50%;
-    background: var(--ring-sage);
-    vertical-align: 2px;
-  }
-
-  /* ---------- Contact ---------- */
-  .contact-list { list-style: none; padding: 0; margin: 0; }
-  .contact-list li { margin: 0 0 12px; }
-  .contact-list a {
-    font-family: var(--serif);
-    font-size: 19px;
-    text-decoration: none;
-    border-bottom: 1px solid var(--line);
-    transition: border-color .3s;
-  }
-  .contact-list a:hover { border-color: var(--ink); }
-  .contact-note {
-    margin: var(--s3) 0 0;
-    font-size: 14px;
-    color: var(--ink-soft);
-    max-width: 44ch;
-  }
-
-  footer {
-    text-align: center;
-    padding: var(--s5) var(--s3) 56px;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    color: var(--ink-soft);
-  }
-
-  /* ---------- What we do ---------- */
-  .offer-grid {
-    list-style: none; padding: 0; margin: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: clamp(24px, 4vw, 48px);
-  }
-  .offer h3 {
-    font-family: var(--serif); font-weight: 400; font-size: 20px;
-    letter-spacing: 0.03em; margin: var(--s2) 0 var(--s1);
-  }
-  .offer p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
-  .offer-dot { display: block; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c); }
-  .artist-intro { max-width: 620px; margin: 0 0 var(--s5); color: var(--ink-soft); font-style: italic; }
-
-  /* ---------- Sign-up form ---------- */
-  .signup { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s2); max-width: 520px; }
-  .signup label { flex-basis: 100%; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .shop-content h2 { max-width: 12ch; font-size: clamp(38px, 4.5vw, 66px); }
+  .shop-content .prose { max-width: 580px; margin-top: 36px; }
+  .shop-list { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 13px; }
+  .shop-list li::before { content: "○"; margin-right: 9px; color: var(--ring-sage); }
+  .soon-label { color: var(--clay-ink); font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+  .signup { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .signup label { flex-basis: 100%; font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
   .signup input {
-    flex: 1 1 240px; min-height: 46px; padding: 10px 14px;
-    font: inherit; font-size: 15px; color: var(--ink);
-    border: 1px solid rgba(43, 26, 61, 0.3); background: var(--paper); border-radius: 0;
+    flex: 1 1 220px;
+    min-height: 48px;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
   }
-  .signup input:focus { border-color: var(--ink); }
-  .signup-status { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--ink-soft); min-height: 1.5em; }
+  .signup input::placeholder { color: var(--ink-soft); opacity: .65; }
+  .signup-status { flex-basis: 100%; min-height: 1.5em; margin: 0; color: var(--ink-soft); font-size: 13px; }
 
-  /* ---------- Small screens ---------- */
+  /* A final expanse of ink, with the invitation at architectural scale. */
+  .contact {
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 0;
+  }
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    background: linear-gradient(90deg, var(--ring-clay) 0 16.66%, var(--ring-sage) 16.66% 33.33%, var(--ring-ochre) 33.33% 50%, var(--ring-terracotta) 50% 66.66%, var(--ring-stone) 66.66% 83.33%, var(--ring-flax) 83.33%);
+  }
+  .contact .eyebrow { color: var(--ring-ochre); }
+  .contact h2 { max-width: 13ch; }
+  .contact-cta {
+    display: block;
+    margin: clamp(64px, 10vw, 144px) 0;
+    font-family: var(--serif);
+    font-size: clamp(58px, 9.4vw, 142px);
+    letter-spacing: -.06em;
+    line-height: .95;
+    text-decoration: none;
+  }
+  .contact-cta em { color: var(--ring-flax); font-weight: 400; }
+  .contact-cta span { display: inline-block; transition: transform .4s ease; }
+  .contact-cta:hover span { transform: translateX(12px); }
+  .contact-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,.22);
+  }
+  .contact-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .contact-links a { text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.35); }
+  .contact-note { max-width: 48ch; margin: 0; color: var(--paper-deep); opacity: .68; font-size: 13px; }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 32px;
+    color: var(--paper-deep);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: .58;
+  }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.4s ease, transform 1.4s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    :root { --rail: 66px; }
+    .rail { padding-top: 18px; }
+    .rail-word, .rail-foot { display: none; }
+    .hero-heading { font-size: clamp(72px, 14.5vw, 130px); }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero-actions { justify-content: flex-start; }
+    .studio-intro, .story-grid { margin-left: 0; }
+    .shop-layout { grid-template-columns: 1fr; }
+    .shop-visual { min-height: 340px; order: 2; }
+    .shop-rings { width: min(64vw, 350px); }
+  }
+
   @media (max-width: 720px) {
-    .hero {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      row-gap: 36px;
-      text-align: center;
+    :root { --rail: 0px; --gutter: 22px; }
+    .rail {
+      position: sticky;
+      inset: 0 0 auto;
+      width: 100%;
+      height: 60px;
+      flex-direction: row;
+      padding: 0 14px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
     }
-    .mark { width: min(56vw, 200px); }
-    .wordmark { font-size: 28px; letter-spacing: 0.28em; margin-right: -0.28em; }
-    .hero-lede { margin-left: auto; margin-right: auto; }
-    .hero-actions { justify-content: center; }
-    .nav { justify-content: space-between; padding: 8px 16px; }
-    .nav-brand { display: block; font-size: 11px; letter-spacing: 0.18em; }
-    .nav-links { gap: 14px; }
-    .nav-links a { font-size: 11px; letter-spacing: 0.08em; padding: 10px 2px; }
-    .gallery-grid { grid-template-columns: 1fr; }
-    .gallery-item--wide { grid-column: auto; }
-    .artist-grid { grid-template-columns: 1fr; row-gap: var(--s3); }
-    .artist-portrait { max-width: 140px; }
-    .offer-grid { grid-template-columns: 1fr; }
+    .rail-brand { gap: 0; }
+    .rail-kanji { font-size: 20px; }
+    .rail-nav { flex-direction: row; gap: 2px; }
+    .rail-link { width: auto; min-height: 44px; padding: 0 7px; }
+    .rail-number, .rail-link::after { display: none; }
+    .rail-label {
+      position: static;
+      padding: 0;
+      background: none;
+      color: var(--ink-soft);
+      font-size: 9px;
+      letter-spacing: .06em;
+      opacity: 1;
+      transform: none;
+    }
+    .rail-link.active .rail-label { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ring-clay); text-underline-offset: 5px; }
+    .site { margin-left: 0; }
+    .hero { min-height: calc(100svh - 60px); padding-top: 20px; }
+    .hero-top { font-size: 8px; letter-spacing: .12em; }
+    .hero-top span:last-child { text-align: right; }
+    .hero-center { min-height: 410px; }
+    .hero-heading { font-size: clamp(66px, 18vw, 112px); line-height: .82; }
+    .hero-ball { width: min(82vw, 350px); }
+    .hero-coordinate, .thread-field { display: none; }
+    .hero-bottom { gap: 26px; }
+    .hero-lede { font-size: 14px; }
+    .hero-actions { gap: 8px; }
+    .button { min-height: 44px; padding: 11px 17px; font-size: 9px; }
+    .section { scroll-margin-top: 72px; }
+    .section-head { grid-template-columns: 1fr; gap: 22px; }
+    .eyebrow { margin-top: 0; }
+    h2 { font-size: clamp(38px, 11vw, 58px); }
+    .studio-intro { margin-top: 38px; font-size: 17px; }
+    .name-glyphs { grid-template-columns: 1fr 34px 1fr; }
+    .glyph { min-height: 210px; font-size: clamp(128px, 40vw, 190px); }
+    .glyph small { bottom: -4%; }
+    .name-study { margin: 70px 0; }
+    .name-study figcaption { font-size: 10px; }
+    .story-grid { grid-template-columns: 1fr; gap: 12px; }
+    .offer-list { grid-template-columns: 1fr; margin: 64px 0 48px; }
+    .offer h3 { margin-top: 28px; }
+    .gallery-item { width: 100%; }
+    .gallery-frame { aspect-ratio: 4 / 5; border-radius: 50% 50% 0 0 / 16% 16% 0 0; }
+    .gallery-caption { flex-direction: column; gap: 6px; }
+    .gallery-year { font-size: 48vw; }
+    .shop-content h2 { font-size: clamp(38px, 10vw, 54px); }
+    .shop-visual { min-height: 300px; }
+    .contact { min-height: calc(100svh - 60px); }
+    .contact-cta { font-size: clamp(56px, 16vw, 90px); }
+    .contact-bottom { grid-template-columns: 1fr; }
+    .contact-links a { overflow-wrap: anywhere; }
+    footer { flex-direction: column; gap: 8px; }
   }
 
-  /* On the smallest phones the brand name stays visible, stacked above the links */
-  @media (max-width: 480px) {
-    .nav {
-      flex-direction: column;
-      justify-content: center;
-      gap: 0;
-      padding: 6px 12px 2px;
-    }
-    .nav-brand { font-size: 10px; letter-spacing: 0.22em; }
-    .nav-links { flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
-    .nav-links a { font-size: 10px; letter-spacing: 0.06em; padding: 8px 2px; }
-    section.block { scroll-margin-top: 96px; }
-  }
-
-  /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .mark .r { animation: none; stroke-dashoffset: 0; }
-    .gallery-item img,
-    .gallery-item:hover img,
-    .artist-piece img,
-    .artist-piece:hover img { transition: none; transform: none; }
-    .nav { transition: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+    .breath { display: none; }
+    .gallery-item:hover img, .contact-cta:hover span { transform: none; }
   }
 </style>
 </head>
 <body>
-
 <a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="nav" id="nav" aria-label="Main">
-  <a class="nav-brand" href="#top">Komari Studios</a>
-  <div class="nav-links">
-    <a href="#studio">Studio</a>
-    <a href="#servicios">What we do</a>
-    <a href="#galeria">Galería</a>
-    <a href="#tiendita">Tiendita</a>
-    <a href="#contacto">Contact</a>
-  </div>
-</nav>
+<aside class="rail" aria-label="Site index">
+  <a class="rail-brand" href="#top" aria-label="Komari Studios, back to top">
+    <span class="rail-kanji" lang="ja">小鞠</span>
+    <span class="rail-word">Komari Studios</span>
+  </a>
+  <nav class="rail-nav" aria-label="Main navigation">
+    <a class="rail-link" href="#studio"><span class="rail-number">01</span><span class="rail-label">Studio</span></a>
+    <a class="rail-link" href="#servicios"><span class="rail-number">02</span><span class="rail-label">Work</span></a>
+    <a class="rail-link" href="#galeria"><span class="rail-number">03</span><span class="rail-label">Galería</span></a>
+    <a class="rail-link" href="#tiendita"><span class="rail-number">04</span><span class="rail-label">Shop</span></a>
+    <a class="rail-link" href="#contacto"><span class="rail-number">05</span><span class="rail-label">Contact</span></a>
+  </nav>
+  <span class="rail-foot">California · Everywhere</span>
+</aside>
 
-<!-- ===== Opening ===== -->
-<header class="hero" id="top">
-  <svg class="mark" viewBox="0 0 300 300" role="img" aria-label="Komari Studios temari mark">
-    <g stroke-width="2.2">
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="44" transform="rotate(-28 150 150)" stroke="var(--ring-stone)" stroke-opacity="0.55"/>
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="44" transform="rotate(28 150 150)" stroke="var(--ring-stone)"/>
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="45" ry="135" stroke="var(--ring-flax)"/>
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" transform="rotate(-60 150 150)" stroke="var(--ring-terracotta)" stroke-width="2.8"/>
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" transform="rotate(60 150 150)" stroke="var(--ring-ochre)" stroke-width="2.8"/>
-      <ellipse class="r" pathLength="100" cx="150" cy="150" rx="135" ry="78" stroke="var(--ring-sage)" stroke-width="3.2"/>
-      <circle  class="r" pathLength="100" cx="150" cy="150" r="135" stroke="var(--ring-clay)" stroke-width="3.2"/>
-    </g>
-  </svg>
-
-  <div class="hero-text">
-    <h1 class="wordmark"><span>Komari</span><span>Studios</span></h1>
-    <p class="tagline">Mindful art, design &amp; storytelling</p>
-    <p class="hero-lede">Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#servicios">What we do</a>
-      <a class="btn btn-ghost" href="#galeria">Galería de Arte</a>
-      <a class="btn btn-ghost" href="#contacto">Let's talk story!</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-  <!-- ===== Studio ===== -->
-  <section class="block" id="studio">
-    <p class="eyebrow">The Studio</p>
-    <h2>Meaningful impact, lovingly crafted.</h2>
-    <div class="prose">
-      <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
+<div class="site">
+  <header class="hero" id="top">
+    <div class="hero-top">
+      <span>Independent art &amp; design studio</span>
+      <span>California · Working everywhere</span>
     </div>
 
-    <figure class="name-mark">
-      <img src="komari_kanji.png" width="434" height="148" decoding="async" alt="小鞠, the kanji for komari, painted in brush script">
-      <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
-    </figure>
-
-    <div class="prose">
-      <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
-      <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
-    </div>
-  </section>
-
-  <!-- ===== What we do ===== -->
-  <section class="block" id="servicios">
-    <p class="eyebrow">What we do</p>
-    <h2>Small studio collaboration.</h2>
-    <ul class="offer-grid">
-      <li class="offer">
-        <span class="offer-dot" style="--c: var(--ring-clay);" aria-hidden="true"></span>
-        <h3>Art &amp; commissions</h3>
-        <p>Original artwork, prints, and commissioned pieces made by hand with true heart fire.</p>
-      <li/>
-              <span class="offer-dot" style="--c: var(--ring-ochre);" aria-hidden="true"></span>
-        <h3>Storytelling</h3>
-        <p>Photography, writing, and visual stories that document people, places, and the things they make.</p>
-      </li>
-    </ul>
-    <p style="margin-top: var(--s5);"><a class="btn" href="#contacto">Start a project</a></p>
-  </section>
-
-  <!-- ===== Galería ===== -->
-  <section class="block" id="galeria">
-    <p class="eyebrow">Galería</p>
-    <h2>Selected works from the studio archive.</h2>
-
-    <button class="gallery-item gallery-item--wide" type="button" aria-haspopup="dialog"
-            data-full="arts.jpg"
-            data-title="Barnsdall Art Park — 陶荷西 Los Angeles, 2016"
-            data-desc="A photograph from a 2016 visit to Barnsdall Art Park in Los Angeles — part of the studio's ongoing storytelling archive.">
-      <span class="frame" style="--ar: 3 / 2; --pos: 50% 35%;">
-        <img src="arts.jpg" alt="Barnsdall Art Park, Los Angeles, 2016 — documentary photograph"
-             width="1600" height="1067" decoding="async"
-             onerror="this.closest('.frame').classList.add('missing')">
+    <div class="hero-center">
+      <h1 class="hero-heading"><span>Komari</span><span>Studios</span></h1>
+      <figure class="hero-ball">
+        <canvas id="temari" width="300" height="300" role="img" aria-label="Komari Studios temari ball, slowly turning"></canvas>
+        <figcaption class="breath" id="breath" aria-hidden="true">breathe in</figcaption>
+      </figure>
+      <span class="hero-coordinate"><span lang="ja">小鞠</span> · A small ball · An expansive practice</span>
+      <span class="thread-field" aria-hidden="true">
+        <i style="--thread:var(--ring-clay)"></i><i style="--thread:var(--ring-sage)"></i><i style="--thread:var(--ring-ochre)"></i><i style="--thread:var(--ring-terracotta)"></i><i style="--thread:var(--ring-stone)"></i><i style="--thread:var(--ring-flax)"></i><i style="--thread:var(--ring-stone)"></i>
       </span>
-      <span class="gallery-caption">
-        <span class="gallery-title">Barnsdall Art Park — Los Angeles</span>
-        <span class="gallery-meta">Photograph · 2016</span>
-      </span>
-    </button>
-  </section>
+    </div>
 
-  <!-- ===== Tiendita ===== -->
-  <section class="block" id="tiendita">
-    <p class="eyebrow">Tiendita</p>
-    <h2>A small shop for prints, objects, and the work of artists we admire.</h2>
-    <div class="prose">
-      <p>We are preparing a curated tiendita of original prints and handmade pieces, alongside a gallery space featuring other artists.</p>
-      <ul class="shop-list">
-        <li>Original prints</li>
-        <li>Handmade objects</li>
-    
+    <div class="hero-bottom">
+      <div>
+        <p class="tagline">Mindful art, design &amp; storytelling</p>
+        <p class="hero-lede">Komari Studios is an independent art and design studio crafting objects and stories — with patience and intention.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#servicios">What we do <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#galeria">Galería de Arte</a>
+        <a class="button" href="#contacto">Let’s talk story!</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="studio">
+      <div class="section-head">
+        <p class="eyebrow">01 · The Studio</p>
+        <h2>Meaningful impact, lovingly crafted.</h2>
+      </div>
+      <div class="prose studio-intro">
+        <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
+      </div>
+
+      <figure class="name-study">
+        <div class="name-glyphs" aria-hidden="true">
+          <span class="glyph" lang="ja" style="--glyph-color:var(--ring-clay)">小<small>ko · small</small></span>
+          <span class="name-join"></span>
+          <span class="glyph" lang="ja" style="--glyph-color:var(--ring-sage)">鞠<small>mari · ball</small></span>
+        </div>
+        <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
+      </figure>
+
+      <div class="prose story-grid">
+        <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
+        <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
+      </div>
+    </section>
+
+    <section class="section services" id="servicios">
+      <div class="section-head">
+        <p class="eyebrow">02 · What we do</p>
+        <h2>A small studio, working closely with you.</h2>
+      </div>
+      <ul class="offer-list">
+        <li class="offer" style="--offer-color:var(--ring-clay)">
+          <span class="offer-number">01 / ART</span>
+          <h3>Art &amp;<br>commissions</h3>
+          <p>Original artwork, prints, and commissioned pieces made by hand with true heart fire.</p>
+        </li>
+        <li class="offer" style="--offer-color:var(--ring-sage)">
+          <span class="offer-number">02 / STORIES</span>
+          <h3>Storytelling</h3>
+          <p>Photography, writing, and visual stories that document people, places, and the things they make.</p>
+        </li>
       </ul>
-      <span class="soon">Opening soon</span>
-      <p>Want to know when the doors open? Leave your email and we’ll add you to the list.</p>
-      <!--
-        To collect sign-ups without an email app, create a free form at https://formspree.io
-        and paste its endpoint into data-endpoint (e.g. "https://formspree.io/f/abcd1234").
-        Until then, the form falls back to opening a pre-filled email.
-      -->
-      <form class="signup" id="signup" data-endpoint="" novalidate>
-        <label for="signup-email">Your email</label>
-        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn btn-primary" type="submit">Notify me</button>
-        <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+      <a class="button button-light" href="#contacto">Start a project <span aria-hidden="true">↗</span></a>
+    </section>
 
-  <!-- ===== Contact ===== -->
-  <section class="block" id="contacto">
-    <p class="eyebrow">Say hello</p>
-    <h2>Commissions, collaborations, or just a conversation.</h2>
+    <section class="section" id="galeria">
+      <div class="section-head">
+        <p class="eyebrow">03 · Galería</p>
+        <h2>Selected works from the studio archive.</h2>
+      </div>
+      <div class="gallery-stage">
+        <span class="gallery-year" aria-hidden="true">2016</span>
+        <button class="gallery-item" type="button" aria-haspopup="dialog"
+                data-full="arts.jpg"
+                data-title="Barnsdall Art Park — Los Angeles, 2016"
+                data-desc="A photograph from a 2016 visit to Barnsdall Art Park in Los Angeles — part of the studio's ongoing storytelling archive.">
+          <span class="gallery-frame">
+            <img src="arts.jpg" alt="Barnsdall Art Park, Los Angeles, 2016 — documentary photograph"
+                 width="1600" height="1067" decoding="async"
+                 onerror="this.closest('.gallery-frame').classList.add('missing')">
+          </span>
+          <span class="gallery-caption">
+            <span class="gallery-title">Barnsdall Art Park — Los Angeles</span>
+            <span class="gallery-meta">Photograph · 2016 · View ↗</span>
+          </span>
+        </button>
+      </div>
+    </section>
 
-    <ul class="contact-list">
-      <li><a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios</a></li>
-    </ul>
-    <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and all other inquiries are welcome.</p>
-  </section>
-</main>
+    <section class="section shop" id="tiendita">
+      <div class="shop-layout">
+        <div class="shop-visual" aria-hidden="true">
+          <div class="shop-rings"><span></span><span></span><span></span><span></span></div>
+          <span class="soon-word">soon.</span>
+        </div>
+        <div class="shop-content">
+          <p class="eyebrow">04 · Tiendita</p>
+          <h2>A small shop for prints, objects, and the work of artists we admire.</h2>
+          <div class="prose">
+            <p>We are preparing a curated tiendita of original prints and handmade pieces, alongside a gallery space featuring other artists.</p>
+          </div>
+          <ul class="shop-list"><li>Original prints</li><li>Handmade objects</li></ul>
+          <span class="soon-label">Opening soon</span>
+          <div class="prose" style="margin-top:24px">
+            <p>Want to know when the doors open? Leave your email and we’ll add you to the list.</p>
+          </div>
+          <!-- Add a Formspree endpoint to data-endpoint for direct collection; until then, email opens pre-filled. -->
+          <form class="signup" id="signup" data-endpoint="" novalidate>
+            <label for="signup-email">Your email</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="button button-primary" type="submit">Notify me <span aria-hidden="true">↗</span></button>
+            <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
 
-<!-- ===== Lightbox ===== -->
+    <section class="section contact" id="contacto">
+      <div class="section-head">
+        <p class="eyebrow">05 · Say hello</p>
+        <h2>Commissions, collaborations, or just a conversation.</h2>
+      </div>
+
+      <a class="contact-cta" href="mailto:holakomaristudios@gmail.com">Let’s talk <em>story!</em> <span aria-hidden="true">↗</span></a>
+
+      <div>
+        <div class="contact-bottom">
+          <div class="contact-links">
+            <a href="mailto:holakomaristudios@gmail.com">holakomaristudios@gmail.com</a>
+            <a href="https://www.instagram.com/komaristudios" target="_blank" rel="noopener">Instagram @komaristudios ↗</a>
+          </div>
+          <p class="contact-note">We usually reply within two to three business days. Commissions, collaborations, exhibitions, and every other kind of hello are welcome.</p>
+        </div>
+        <footer>
+          <span>&copy; <span id="yr">2026</span> Komari Studios, LLC</span>
+          <span>Small things. Tremendous joy.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+</div>
+
 <dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
   <div class="lightbox-inner">
-    <form method="dialog">
-      <button class="lightbox-close" aria-label="Close image detail">Close</button>
-    </form>
+    <form method="dialog"><button class="lightbox-close" aria-label="Close image detail">Close</button></form>
     <img id="lb-img" alt="">
     <h3 id="lb-title"></h3>
     <p id="lb-desc"></p>
-    <p id="lb-note" class="lightbox-note"></p>
   </div>
 </dialog>
 
-<footer>
-  &copy; <span id="yr">2026</span> Komari Studios, LLC
-</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail-link'));
+  var sections = links.map(function (link) { return document.querySelector(link.getAttribute('href')); }).filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(function (link) {
+      var active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function (section) { spy.observe(section); });
+  }
+
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbDesc = document.getElementById('lb-desc');
+  var galleryItem = document.querySelector('[data-full]');
+
+  if (lightbox && galleryItem && typeof lightbox.showModal === 'function') {
+    galleryItem.addEventListener('click', function () {
+      var thumb = galleryItem.querySelector('img');
+      lbImg.src = galleryItem.dataset.full;
+      lbImg.alt = thumb ? thumb.alt : '';
+      lbTitle.textContent = galleryItem.dataset.title || '';
+      lbDesc.textContent = galleryItem.dataset.desc || '';
+      lightbox.showModal();
+    });
+    lightbox.addEventListener('click', function (event) { if (event.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('close', function () {
+      lbImg.removeAttribute('src');
+      lbTitle.textContent = '';
+      lbDesc.textContent = '';
+    });
+  } else if (galleryItem) {
+    galleryItem.addEventListener('click', function () { window.open(galleryItem.dataset.full, '_blank', 'noopener'); });
+  }
+
+  var form = document.getElementById('signup');
+  var status = document.getElementById('signup-status');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = form.querySelector('input[type=email]');
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = 'Please enter a valid email address.';
+      input.focus();
+      return;
+    }
+    var endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      status.textContent = 'Your email app is opening with a pre-filled note.';
+      window.location.href = 'mailto:holakomaristudios@gmail.com?subject=' +
+        encodeURIComponent('Notify me when the tiendita opens') + '&body=' +
+        encodeURIComponent('Please add ' + email + ' to the tiendita list. Thank you!');
+      return;
+    }
+    status.textContent = 'Sending…';
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, list: 'tiendita' })
+    }).then(function (res) {
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = 'Thank you! We’ll email you when the tiendita opens.';
+    }).catch(function () {
+      status.textContent = 'Something went wrong. Please email holakomaristudios@gmail.com instead.';
+    });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    Array.prototype.forEach.call(document.querySelectorAll('.section-head, .studio-intro, .name-study, .story-grid, .offer, .gallery-stage, .shop-visual, .shop-content, .contact-cta, .contact-bottom'), function (el) {
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
+  }
+})();
+</script>
 
 <script>
-  (function () {
-    var nav = document.getElementById('nav');
-    var hero = document.getElementById('top');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+(function(){
+  var c=document.getElementById('temari'); if(!c) return;
+  var ctx=c.getContext('2d'), S=300;
 
-    function setActiveLink(id) {
-      links.forEach(function (link) {
-        var on = link.getAttribute('href') === id;
-        link.classList.toggle('active', on);
-        if (on) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
+  // Match the backing store to the displayed size and device pixel ratio.
+  // Drawing still uses the original 300×300 coordinates and animation values.
+  function fitCanvas(){
+    var rect=c.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,3);
+    var scale=Math.max(2,(rect.width||S)*dpr/S);
+    var pixels=Math.round(S*scale);
+    if(c.width!==pixels || c.height!==pixels){ c.width=pixels; c.height=pixels; }
+    ctx.setTransform(pixels/S,0,0,pixels/S,0,0);
+  }
+  fitCanvas();
+  window.addEventListener('resize',fitCanvas,{passive:true});
+  var css=getComputedStyle(document.documentElement);
+  function v(n){return css.getPropertyValue(n).trim();}
+  var cols=['--ring-clay','--ring-sage','--ring-ochre','--ring-terracotta','--ring-stone','--ring-flax','--ring-stone'].map(v);
+
+  // Seven families × seven windings = 49 threads. Spin and breath stay slow.
+  function norm(a){var l=Math.hypot(a[0],a[1],a[2]);return [a[0]/l,a[1]/l,a[2]/l];}
+  function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+  var normals=[[0,0,1],[0,1,0.35],[0.87,0.5,0.3],[-0.87,0.5,0.3],[1,0,0.2],[0.5,-0.2,1],[-0.5,-0.2,1]];
+  var widths=[3.2,3.0,2.6,2.6,2.0,1.8,1.8];
+  var rings=[];
+  normals.forEach(function(base,family){
+    for(var layer=-3;layer<=3;layer++){
+      var spread=layer*0.075;
+      var n=norm([base[0]+spread,base[1]+spread*0.65,base[2]-spread*0.8]);
+      var a=Math.abs(n[0])<.9?[1,0,0]:[0,1,0];
+      var u=norm(cross(n,a));
+      rings.push({u:u,w:cross(n,u),color:cols[family],
+        width:layer===0?widths[family]:1.1+0.2*(3-Math.abs(layer)),
+        opacity:layer===0?1:(Math.abs(layer)===1?0.52:0.30),
+        delay:family*0.055+(layer+3)*0.018});
+    }
+  });
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0=performance.now(), BREATH=10000; // 4s in, 6s out
+  var breathEl=document.getElementById('breath'), lastWord='';
+
+  function frame(now){
+    var t=(now-t0)/1000;
+    var ph=((now-t0)%BREATH)/BREATH, b;
+    if(ph<0.4){b=0.5-0.5*Math.cos(Math.PI*ph/0.4);} else {b=0.5+0.5*Math.cos(Math.PI*(ph-0.4)/0.6);}
+    if(reduce){t=0;b=0.5;}
+    var R=118+6*b;
+    var ay=t*0.09, ax=0.42+0.08*Math.sin(t*0.05);
+    var cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+    function rot(p){var x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];return [x,y*cx-z*sx,y*sx+z*cx];}
+
+    ctx.clearRect(0,0,S,S);
+    var g=ctx.createRadialGradient(150,150,R*0.2,150,150,R*1.25);
+    g.addColorStop(0,'rgba(242,164,122,'+(0.05+0.07*b)+')');
+    g.addColorStop(1,'rgba(242,164,122,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,S,S);
+
+    var draw=reduce?1:Math.min(1,t/2); // 3× faster arrival; spin is unchanged.
+    for(var pass=0;pass<2;pass++){
+      rings.forEach(function(r){
+        var reveal=Math.max(0,Math.min(1,(draw-r.delay)/(1-r.delay))); if(reveal<=0) return;
+        var N=256, end=Math.floor(N*reveal);
+        ctx.strokeStyle=r.color; ctx.lineCap='round';
+        for(var k=0;k<end;k++){
+          var a1=k/N*Math.PI*2,a2=(k+1)/N*Math.PI*2;
+          var p1=rot([r.u[0]*Math.cos(a1)+r.w[0]*Math.sin(a1),r.u[1]*Math.cos(a1)+r.w[1]*Math.sin(a1),r.u[2]*Math.cos(a1)+r.w[2]*Math.sin(a1)]);
+          var p2=rot([r.u[0]*Math.cos(a2)+r.w[0]*Math.sin(a2),r.u[1]*Math.cos(a2)+r.w[1]*Math.sin(a2),r.u[2]*Math.cos(a2)+r.w[2]*Math.sin(a2)]);
+          var front=(p1[2]+p2[2])>0; if(front!==(pass===1)) continue;
+          var depth=(p1[2]+p2[2])/2;
+          ctx.globalAlpha=r.opacity*(front?0.55+0.45*depth:0.16+0.12*(1+depth));
+          ctx.lineWidth=r.width*(front?1:0.7);
+          ctx.beginPath(); ctx.moveTo(150+p1[0]*R,150+p1[1]*R); ctx.lineTo(150+p2[0]*R,150+p2[1]*R); ctx.stroke();
         }
       });
     }
+    ctx.globalAlpha=1;
 
-    function atPageBottom() {
-      return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if(!reduce && breathEl){
+      var word=ph<0.4?'inhale':'exhale';
+      if(t>2){ breathEl.classList.add('on'); if(word!==lastWord){breathEl.textContent=word;lastWord=word;} }
+      requestAnimationFrame(frame);
     }
-
-    /* --- Reveal the quiet nav once the opening scrolls away --- */
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        nav.classList.toggle('show', !entries[0].isIntersecting);
-      }, { threshold: 0.15 }).observe(hero);
-    } else {
-      nav.classList.add('show');
-    }
-
-    /* --- Highlight the nav item for the section in view --- */
-    var sections = links
-      .map(function (link) { return document.querySelector(link.getAttribute('href')); })
-      .filter(Boolean);
-
-    if ('IntersectionObserver' in window && sections.length) {
-      var spy = new IntersectionObserver(function (entries) {
-        if (atPageBottom()) {
-          setActiveLink('#' + sections[sections.length - 1].id);
-          return;
-        }
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActiveLink('#' + entry.target.id);
-          }
-        });
-      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-      sections.forEach(function (section) { spy.observe(section); });
-
-      window.addEventListener('scroll', function () {
-        if (atPageBottom()) {
-          setActiveLink('#' + sections[sections.length - 1].id);
-        }
-      }, { passive: true });
-    }
-
-    /* --- Lightbox (gallery items) --- */
-    var lightbox = document.getElementById('lightbox');
-    var lbImg = document.getElementById('lb-img');
-    var lbTitle = document.getElementById('lb-title');
-    var lbDesc = document.getElementById('lb-desc');
-    var lbNote = document.getElementById('lb-note');
-    var triggers = document.querySelectorAll('[data-full]');
-
-    if (lightbox && typeof lightbox.showModal === 'function') {
-      Array.prototype.forEach.call(triggers, function (item) {
-        item.addEventListener('click', function () {
-          var thumb = item.querySelector('img');
-          lbImg.src = item.dataset.full;
-          lbImg.alt = thumb ? thumb.alt : '';
-          lbTitle.textContent = item.dataset.title || '';
-          lbDesc.textContent = item.dataset.desc || '';
-          lbNote.textContent = item.dataset.note || '';
-          lbNote.hidden = !item.dataset.note;
-          lightbox.showModal();
-        });
-      });
-
-      /* Click outside the panel closes it */
-      lightbox.addEventListener('click', function (event) {
-        if (event.target === lightbox) lightbox.close();
-      });
-
-      /* Clear content when closed so nothing lingers */
-      lightbox.addEventListener('close', function () {
-        lbImg.removeAttribute('src');
-        lbTitle.textContent = '';
-        lbDesc.textContent = '';
-        lbNote.textContent = '';
-      });
-    } else {
-      /* Fallback: open the full image directly if <dialog> is unsupported */
-      Array.prototype.forEach.call(triggers, function (item) {
-        item.addEventListener('click', function () {
-          window.open(item.dataset.full, '_blank', 'noopener');
-        });
-      });
-    }
-
-    /* --- Tiendita sign-up --- */
-    var form = document.getElementById('signup');
-    if (form) {
-      var status = document.getElementById('signup-status');
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var input = form.querySelector('input[type=email]');
-        var email = input.value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          status.textContent = 'Please enter a valid email address.';
-          input.focus();
-          return;
-        }
-        var endpoint = form.dataset.endpoint;
-        if (!endpoint) {
-          window.location.href = 'mailto:holakomaristudios@gmail.com?subject=' +
-            encodeURIComponent('Notify me when the tiendita opens') + '&body=' +
-            encodeURIComponent('Please add ' + email + ' to the tiendita list. Thank you!');
-          return;
-        }
-        status.textContent = 'Sending…';
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email, list: 'tiendita' })
-        }).then(function (res) {
-          if (!res.ok) throw new Error();
-          form.reset();
-          status.textContent = 'Thank you! We’ll email you when the tiendita opens.';
-        }).catch(function () {
-          status.textContent = 'Something went wrong. Please email holakomaristudios@gmail.com instead.';
-        });
-      });
-    }
-
-    document.getElementById('yr').textContent = new Date().getFullYear();
-  })();
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
-
-
+å
