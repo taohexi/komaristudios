@@ -355,7 +355,7 @@
     display: grid;
     place-items: center;
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     aspect-ratio: 1;
     margin: 0;
   }
@@ -365,17 +365,42 @@
     position: absolute;
     border: 1px solid;
     border-radius: 50%;
+    z-index: 0;
   }
   .name-circle::before { inset: 0; border-color: var(--ring-clay); opacity: .55; }
   .name-circle::after { inset: 9%; border-color: var(--ring-sage); opacity: .28; }
+  .name-rings {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .name-rings i {
+    position: absolute;
+    left: 9%;
+    right: 9%;
+    top: 27%;
+    bottom: 27%;
+    border: 1px solid;
+    border-radius: 50%;
+    opacity: .3;
+    transform-origin: 50% 50%;
+  }
+  .name-rings i:nth-child(1) { border-color: var(--ring-sage);       transform: rotate(0deg); }
+  .name-rings i:nth-child(2) { border-color: var(--ring-ochre);      transform: rotate(28deg);  top: 24%; bottom: 24%; opacity: .26; }
+  .name-rings i:nth-child(3) { border-color: var(--ring-terracotta); transform: rotate(-34deg); top: 30%; bottom: 30%; opacity: .34; }
+  .name-rings i:nth-child(4) { border-color: var(--ring-stone);      transform: rotate(62deg);  left: 14%; right: 14%; top: 22%; bottom: 22%; opacity: .24; }
+  .name-rings i:nth-child(5) { border-color: var(--ring-clay);       transform: rotate(-58deg); left: 14%; right: 14%; top: 26%; bottom: 26%; opacity: .28; }
+  .name-rings i:nth-child(6) { border-color: var(--ring-flax);       transform: rotate(88deg);  top: 34%; bottom: 34%; opacity: .30; }
+  .name-rings i:nth-child(7) { border-color: var(--ring-sage);       transform: rotate(-88deg); left: 20%; right: 20%; top: 18%; bottom: 18%; opacity: .20; }
   .name-glyphs {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     align-items: baseline;
-    gap: .04em;
+    gap: .02em;
     font-family: var(--brush);
-    font-size: clamp(44px, 5.6vw, 76px);
+    font-size: clamp(56px, 7vw, 96px);
     font-weight: 400;
     line-height: 1;
     -webkit-user-select: none;
@@ -704,8 +729,8 @@
     h2 { font-size: clamp(38px, 11vw, 58px); }
     .studio-intro { margin-top: 38px; font-size: 17px; }
     .name-study { grid-template-columns: minmax(0, 1fr); gap: 34px; margin: 64px 0 0; }
-    .name-circle { max-width: 250px; }
-    .name-glyphs { font-size: clamp(40px, 12.5vw, 58px); }
+    .name-circle { max-width: 270px; }
+    .name-glyphs { font-size: clamp(52px, 15vw, 76px); }
     .name-caption { font-size: 10px; }
     .offer-list { grid-template-columns: 1fr; margin: 64px 0 48px; }
     .offer h3 { margin-top: 28px; }
@@ -794,6 +819,9 @@
       <div class="name-study">
         <div class="name-mark">
           <figure class="name-circle" aria-hidden="true">
+            <span class="name-rings">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
             <span class="name-glyphs" lang="ja"><span class="glyph-ko">小</span><span class="glyph-mari">鞠</span></span>
           </figure>
           <p class="name-caption"><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</p>
