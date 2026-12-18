@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke-width='10'%3E%3Ccircle cx='150' cy='150' r='135' stroke='%23D9532F'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' stroke='%235FAF4A'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(60 150 150)' stroke='%23EBAE22'/%3E%3Cellipse cx='150' cy='150' rx='135' ry='78' transform='rotate(-60 150 150)' stroke='%23EE7E4E'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;family=Noto+Serif:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;family=Noto+Serif:ital,wght@0,400;0,500;1,400&amp;family=Yuji+Boku&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #FFFFFF;
@@ -36,6 +36,7 @@
     --clay-ink: #A9441F;
     --serif: "Noto Serif", Georgia, "Times New Roman", serif;
     --jp: "Noto Serif JP", "Noto Serif", serif;
+    --brush: "Yuji Boku", "Noto Serif JP", "Noto Serif", serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
     --rail: 88px;
     --gutter: clamp(24px, 5.5vw, 88px);
@@ -329,7 +330,7 @@
   .prose p { margin: 0 0 1.25em; text-wrap: pretty; }
   .prose p:last-child { margin-bottom: 0; }
 
-  /* The name becomes an oversized two-character composition. */
+  /* The name rests inside one quiet circle; its story sits beside it. */
   .studio-intro {
     max-width: 610px;
     margin: 64px 0 0 25%;
@@ -337,65 +338,72 @@
     line-height: 1.65;
   }
   .name-study {
-    position: relative;
-    margin: clamp(76px, 10vw, 144px) 0;
-  }
-  .name-glyphs {
     display: grid;
-    grid-template-columns: 1fr minmax(48px, 10vw) 1fr;
+    grid-template-columns: minmax(170px, 0.85fr) minmax(0, 1.3fr);
+    gap: clamp(30px, 5.5vw, 96px);
     align-items: center;
+    margin: clamp(64px, 9vw, 128px) 0 0 25%;
   }
-  .glyph {
+  .name-mark {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    min-width: 0;
+  }
+  .name-circle {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: clamp(210px, 29vw, 430px);
-    font-family: var(--jp);
-    font-size: clamp(150px, 23vw, 340px);
-    line-height: 1;
-  }
-  .glyph::before {
-    content: "";
-    position: absolute;
-    width: 72%;
+    width: 100%;
+    max-width: 340px;
     aspect-ratio: 1;
-    border: 1px solid var(--glyph-color);
-    border-radius: 50%;
-    opacity: .55;
+    margin: 0;
   }
-  .glyph small {
-    position: absolute;
-    bottom: 2%;
-    font-family: var(--sans);
-    font-size: 10px;
-    letter-spacing: .26em;
-    text-transform: uppercase;
-  }
-  .name-join { position: relative; height: 1px; background: var(--ink); opacity: .4; }
-  .name-join::after {
+  .name-circle::before,
+  .name-circle::after {
     content: "";
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 7px;
-    height: 7px;
+    border: 1px solid;
     border-radius: 50%;
-    background: var(--ring-clay);
-    transform: translate(-50%,-50%);
   }
-  .name-study figcaption {
-    margin-top: 30px;
+  .name-circle::before { inset: 0; border-color: var(--ring-clay); opacity: .55; }
+  .name-circle::after { inset: 9%; border-color: var(--ring-sage); opacity: .28; }
+  .name-glyphs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: .04em;
+    font-family: var(--brush);
+    font-size: clamp(44px, 5.6vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .name-glyphs span {
+    display: inline-block;
+    padding: 0 .02em;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .glyph-ko {
+    background-image: linear-gradient(150deg, #EBD9A9 0%, #DBC08A 62%, #D3B478 100%);
+    transform: translateY(-.04em);
+  }
+  .glyph-mari {
+    background-image: linear-gradient(100deg, #9EBE97 0%, #A5C2AC 36%, #A7BFD6 78%, #9EB5D2 100%);
+  }
+  .name-caption {
+    margin: 0;
     color: var(--ink-soft);
-    font-size: 12px;
-    letter-spacing: .1em;
+    font-size: 11px;
+    letter-spacing: .16em;
     text-align: center;
   }
-  .story-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 6vw, 88px);
-    margin-left: 25%;
-  }
+  .name-story { max-width: 58ch; }
   .kanji { font-family: var(--jp); color: var(--clay-ink); letter-spacing: .12em; }
 
   /* Two disciplines, held apart like warp and weft. */
@@ -644,7 +652,7 @@
     .hero-heading { font-size: clamp(72px, 14.5vw, 130px); }
     .hero-bottom { grid-template-columns: 1fr; }
     .hero-actions { justify-content: flex-start; }
-    .studio-intro, .story-grid { margin-left: 0; }
+    .studio-intro, .name-study { margin-left: 0; }
     .shop-layout { grid-template-columns: 1fr; }
     .shop-visual { min-height: 340px; order: 2; }
     .shop-rings { width: min(64vw, 350px); }
@@ -695,12 +703,10 @@
     .eyebrow { margin-top: 0; }
     h2 { font-size: clamp(38px, 11vw, 58px); }
     .studio-intro { margin-top: 38px; font-size: 17px; }
-    .name-glyphs { grid-template-columns: 1fr 34px 1fr; }
-    .glyph { min-height: 210px; font-size: clamp(128px, 40vw, 190px); }
-    .glyph small { bottom: -4%; }
-    .name-study { margin: 70px 0; }
-    .name-study figcaption { font-size: 10px; }
-    .story-grid { grid-template-columns: 1fr; gap: 12px; }
+    .name-study { grid-template-columns: minmax(0, 1fr); gap: 34px; margin: 64px 0 0; }
+    .name-circle { max-width: 250px; }
+    .name-glyphs { font-size: clamp(40px, 12.5vw, 58px); }
+    .name-caption { font-size: 10px; }
     .offer-list { grid-template-columns: 1fr; margin: 64px 0 48px; }
     .offer h3 { margin-top: 28px; }
     .gallery-item { width: 100%; }
@@ -785,18 +791,17 @@
         <p>Every project is shaped around mindful art, thoughtful design, and honest storytelling — based in California, working everywhere.</p>
       </div>
 
-      <figure class="name-study">
-        <div class="name-glyphs" aria-hidden="true">
-          <span class="glyph" lang="ja" style="--glyph-color:var(--ring-clay)">小<small>ko · small</small></span>
-          <span class="name-join"></span>
-          <span class="glyph" lang="ja" style="--glyph-color:var(--ring-sage)">鞠<small>mari · ball</small></span>
+      <div class="name-study">
+        <div class="name-mark">
+          <figure class="name-circle" aria-hidden="true">
+            <span class="name-glyphs" lang="ja"><span class="glyph-ko">小</span><span class="glyph-mari">鞠</span></span>
+          </figure>
+          <p class="name-caption"><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</p>
         </div>
-        <figcaption><span lang="ja">小</span> ko — small, <span lang="ja">鞠</span> mari — ball</figcaption>
-      </figure>
-
-      <div class="prose story-grid">
-        <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
-        <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
+        <div class="prose name-story">
+          <p>Our name <span class="kanji" lang="ja">小鞠</span>, komari, “a small ball,” draws inspiration from the Japanese temari tradition of winding thread around a simple core, layer by layer, until something humble becomes something treasured.</p>
+          <p>We carry that spirit forward: art, design, and storytelling shaped with the same patience, care, and belief that small acts of making can hold tremendous joy.</p>
+        </div>
       </div>
     </section>
 
@@ -997,7 +1002,7 @@
         }
       });
     }, { threshold: .12 });
-    Array.prototype.forEach.call(document.querySelectorAll('.section-head, .studio-intro, .name-study, .story-grid, .offer, .gallery-stage, .shop-visual, .shop-content, .contact-cta, .contact-bottom'), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll('.section-head, .studio-intro, .name-study, .offer, .gallery-stage, .shop-visual, .shop-content, .contact-cta, .contact-bottom'), function (el) {
       el.classList.add('reveal');
       revealObserver.observe(el);
     });
@@ -1096,4 +1101,3 @@
 </script>
 </body>
 </html>
-å
